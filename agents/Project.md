@@ -37,7 +37,7 @@
 ## Photos
 
 - Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
-- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide, cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection.
+- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide (750 where the page loads more photos right below), cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection.
 - Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the files in `public/photos/`, not from the originals, or the names come back.
 - `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.
 

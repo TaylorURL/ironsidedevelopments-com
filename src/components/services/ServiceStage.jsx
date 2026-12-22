@@ -34,7 +34,8 @@ export default function ServiceStage() {
                     <Photo
                       name={service.photo}
                       alt=""
-                      sizes="(min-width: 1024px) 80vw, (min-width: 640px) 50vw, 100vw"
+                      // Phones take a smaller cut than they draw: these load beside the first photo of the page.
+                      sizes="(min-width: 1024px) 80vw, (min-width: 640px) 50vw, 66vw"
                       className="h-full w-full"
                     />
                   </div>

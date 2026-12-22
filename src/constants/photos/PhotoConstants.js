@@ -23,7 +23,7 @@ const photos = {
   'tank-rings': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
   'crew-backs': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2000 },
   'dusk-slab': { widths: [480, 800, 940], width: 940, height: 1200 },
-  'dusk-pour-phone': { widths: [600, 900], width: 1728, height: 2160 },
+  'dusk-pour-phone': { widths: [600, 750], width: 1728, height: 2160 },
   'river-oaks-phone': { widths: [600, 900], width: 1270, height: 1499 },
   'tank-rings-phone': { widths: [600, 900], width: 900, height: 1125 },
   'crew-backs-phone': { widths: [600, 900], width: 1094, height: 1562 },
