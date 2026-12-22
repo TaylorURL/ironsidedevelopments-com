@@ -47,7 +47,9 @@ export default function HungPhoto({
         <h2 className="text-[max(1.375rem,calc(var(--phone)*0.125))] leading-none md:text-[max(1.5rem,calc(var(--wide)*0.078))]">
           {project.title}
         </h2>
-        <p className="mt-2 max-w-[34ch] leading-relaxed md:mt-3">{project.body}</p>
+        <p className="mt-2 max-w-[34ch] leading-relaxed md:mt-3 lg:text-xl lg:leading-relaxed">
+          {project.body}
+        </p>
       </figcaption>
     </figure>
   );

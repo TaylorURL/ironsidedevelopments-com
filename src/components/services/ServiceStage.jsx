@@ -30,7 +30,10 @@ export default function ServiceStage() {
                   onFocus={show}
                   className="-mx-5 block pb-8 sm:mx-0 lg:py-2.5"
                 >
-                  <div className="stage-photo" style={{ '--crop': service.crop }}>
+                  <div
+                    className="stage-photo"
+                    style={{ '--phone-crop': service.phoneCrop, '--crop': service.crop }}
+                  >
                     <Photo
                       name={service.photo}
                       alt=""

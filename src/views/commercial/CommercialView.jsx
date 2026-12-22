@@ -33,7 +33,7 @@ export default function CommercialView() {
       <MunicipalLayer job={jobs.municipal} />
       <EstimateBand
         title="Have a set of plans?"
-        text="Call or email with the scope, the site and your bid date."
+        text="Call or send the scope, the site and your bid date."
         photo="tank-terminal"
         alt="White domed storage tanks at a coastal terminal, seen from the air"
       />

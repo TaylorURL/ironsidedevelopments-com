@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { company, phoneHref } from '../../constants/companies/CompanyConstants';
+import {
+  addressLine,
+  company,
+  mapHref,
+  phoneHref,
+} from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks, photoTopPaths } from '../../constants/routes/RouteConstants';
 import { useScrolled } from '../../hooks/layout/useScrolled';
@@ -63,11 +68,13 @@ export default function Header() {
             <Phone size={iconSize.text} aria-hidden="true" />
             {company.phone}
           </a>
-          {!clear && (
-            <Link to="/contact#estimate" className="btn btn-vis min-h-[2.75rem] px-5">
-              Free Estimate
-            </Link>
-          )}
+          {/* Hidden, never removed: its space keeps the menu from moving under the pointer. */}
+          <Link
+            to="/contact#estimate"
+            className={`btn btn-vis min-h-[2.75rem] px-5 ${clear ? 'invisible' : ''}`}
+          >
+            Free Estimate
+          </Link>
         </div>
 
         <button
@@ -93,12 +100,24 @@ export default function Header() {
         hidden={!open}
         className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-height)-var(--rail-height))] overflow-y-auto bg-night lg:hidden"
       >
-        <div className="page pb-6 pt-4">
+        {/* The extra foot keeps the last line above the action rail while the preview note is on screen. */}
+        <div className="page flex min-h-full flex-col pb-24 pt-4">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} onClick={close} className={phoneLink}>
               {link.label}
             </NavLink>
           ))}
+          <address className="flex flex-col items-start gap-1 pt-8 not-italic text-night-body">
+            <a
+              href={phoneHref}
+              className="inline-flex min-h-control items-center font-display text-[2rem] font-semibold text-white"
+            >
+              {company.phone}
+            </a>
+            <a href={mapHref} className="inline-flex min-h-control items-center">
+              {addressLine}
+            </a>
+          </address>
         </div>
       </nav>
     </header>

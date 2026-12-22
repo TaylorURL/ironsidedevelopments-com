@@ -3,8 +3,7 @@ import { company, mapHref } from '../../../constants/companies/CompanyConstants'
 const { street, city, state, zip } = company.address;
 const [road, suite] = street.split(', ');
 
-const after = [
-  'We get back to you about the job.',
+const expected = [
   'The estimate costs you nothing.',
   'If we do the work, one of our senior people oversees it from start to finish.',
 ];
@@ -29,9 +28,9 @@ export default function ContactOffice() {
         </div>
         <div className="flex flex-col justify-between gap-12">
           <div>
-            <h2 className="font-sans text-xl font-semibold">After you write</h2>
+            <h2 className="font-sans text-xl font-semibold">What to expect</h2>
             <ol className="mt-4 flex flex-col gap-4 text-xl leading-snug text-white">
-              {after.map((step) => (
+              {expected.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>

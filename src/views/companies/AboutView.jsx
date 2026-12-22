@@ -32,9 +32,9 @@ export default function AboutView() {
           sizes="(min-width: 1024px) 100vw, 130vw"
           phone="crew-backs-phone"
           priority
-          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(63vw,calc(100svh-2.25rem))] lg:min-h-[34rem] lg:object-[50%_62%]"
+          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(63vw,calc(100svh-2.25rem))] lg:min-h-[34rem] lg:object-[50%_35%] lg:[@media(max-height:799px)]:object-[50%_20%]"
         />
-        <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-9 lg:pt-10">
+        <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pb-8 lg:pr-9 lg:pt-10">
           <h1 className="pl-gutter text-[min(12.2vw,5.5rem)] leading-[0.95] lg:text-[min(5.4vw,6rem)]">
             The crew behind <br />
             your concrete
@@ -57,7 +57,7 @@ export default function AboutView() {
       <section className="on-dark bg-night-raised">
         <div className="page py-20 lg:py-32">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
-            <h2 className="font-sans text-xl font-semibold">Thanked by name</h2>
+            <h2 className="font-sans text-xl font-semibold">What customers say</h2>
             <p>
               <span className="font-semibold text-white">{company.rating.value} on Google</span>,
               from {company.rating.count} reviews
@@ -78,9 +78,9 @@ export default function AboutView() {
       <section className="on-dark">
         <div className="relative">
           <Photo
-            name="rebar-grid"
-            alt="Reinforcing steel tied in a grid across a long formed slab, ready for concrete"
-            className="aspect-[4/3] w-full object-[60%_50%] sm:aspect-[2/1] lg:aspect-[2.2/1]"
+            name="industrial-forms"
+            alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
+            className="aspect-[4/3] w-full object-[50%_78%] sm:aspect-[2/1] lg:aspect-[2.2/1]"
           />
           <h2 className="h-section absolute bottom-0 right-0 bg-night pb-1 pl-8 pr-gutter pt-6 lg:pl-12 lg:pt-10">
             How we build
@@ -120,8 +120,8 @@ export default function AboutView() {
 
       <EstimateBand
         title="What are you building?"
-        photo="industrial-forms"
-        alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
+        photo="tank-terminal"
+        alt="White domed storage tanks at a coastal terminal, seen from the air"
       />
     </div>
   );

@@ -49,7 +49,7 @@ const panels = {
       name: 'slab-trowel',
       alt: 'A crew member riding a power trowel across a fresh gray slab',
       sizes: '(min-width: 768px) 50vw, 100vw',
-      className: 'aspect-[6/5] w-full object-[28%_50%] md:aspect-auto md:w-[54%]',
+      className: 'aspect-square w-full object-[50%_40%] md:aspect-auto md:w-[47%]',
     },
   },
   sidewalks: {

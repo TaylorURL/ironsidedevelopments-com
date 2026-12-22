@@ -349,7 +349,7 @@
   }
 
   .stage-photo img {
-    object-position: var(--crop, 50% 24%);
+    object-position: var(--phone-crop, 50% 24%);
   }
 
   @media (min-width: 1024px) {
@@ -357,12 +357,12 @@
       @apply absolute inset-y-0 right-0 aspect-auto w-[57%] opacity-0;
       pointer-events: none;
       mask-image:
-        linear-gradient(to right, transparent, #000 38%), linear-gradient(transparent, #000 16%);
+        linear-gradient(to right, transparent, #000 38%), linear-gradient(transparent, #000 6%);
       mask-composite: intersect;
     }
 
     .stage-photo img {
-      object-position: 50% 24%;
+      object-position: var(--crop, 50% 24%);
       transform: scale(1.06);
     }
 
@@ -385,9 +385,9 @@
     }
   }
 
-  /* The safe-area padding clears the phone home indicator. */
+  /* Above the open menu, which reaches under it. The safe-area padding clears the phone home indicator. */
   .action-rail {
-    @apply fixed inset-x-0 bottom-0 z-30 border-t border-night-line bg-night lg:hidden;
+    @apply fixed inset-x-0 bottom-0 z-50 border-t border-night-line bg-night lg:hidden;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 

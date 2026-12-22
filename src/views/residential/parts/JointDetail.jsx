@@ -37,7 +37,7 @@ export default function JointDetail() {
           <div className="flex flex-col justify-between gap-14 md:gap-8">
             <div className="order-last md:order-none">
               <p className="font-display text-[2rem] font-semibold leading-[1.1] text-white lg:text-[2.75rem]">
-                Concrete that is meant to be looked at
+                Turf or stone set between the panels
               </p>
               <Link to="/projects" className="text-link mt-4 text-white">
                 See more of our work
