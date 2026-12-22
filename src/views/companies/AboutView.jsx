@@ -33,10 +33,6 @@ export default function AboutView() {
           priority
           className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[63vw] lg:object-[50%_28%]"
         />
-        <div
-          className="absolute inset-x-0 top-0 h-44 bg-[linear-gradient(var(--night)_10%,transparent)] opacity-80"
-          aria-hidden="true"
-        />
         <div className="relative -mt-14 w-fit bg-night pr-5 pt-6 sm:-mt-20 sm:pr-8 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-9 lg:pt-10">
           <h1 className="pl-5 text-[min(12.2vw,5.5rem)] leading-[0.95] sm:pl-8 lg:pl-[max(2rem,calc((100vw-82rem)/2+2rem))] lg:text-[min(5.4vw,6rem)]">
             The crew behind <br />
@@ -126,8 +122,8 @@ export default function AboutView() {
 
       <EstimateBand
         title="Put this crew on your job"
-        text="Estimates are free. Call, or send the address and a few details and we will get back to you."
         photo="industrial-forms"
+        alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
       />
     </div>
   );

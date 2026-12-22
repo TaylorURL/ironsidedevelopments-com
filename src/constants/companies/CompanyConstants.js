@@ -82,5 +82,3 @@ export const standards = [
     body: 'We are fully insured and bonded, and registered with multiple municipalities across Greater Houston.',
   },
 ];
-
-export const YEARS_OF_EXPERIENCE = 35;
