@@ -26,6 +26,11 @@
 
 - Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
 
+## Slab drawing
+
+- `scripts/draw-slab.mjs` draws the cutaway in the home page's "On every job". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
+- Every layer shares one canvas, so they line up when stacked. The scroll effect is CSS alone, at the end of `src/styles/index.css`; without it the slab stands finished beside all the words.
+
 ## Indexing and the preview note
 
 - Until `VITE_SITE_INDEXABLE` is `true`, every page says noindex, `robots.txt` blocks crawlers and the preview note shows.
