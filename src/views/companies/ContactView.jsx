@@ -1,8 +1,8 @@
 import EstimateForm from '../../components/forms/EstimateForm';
-import PageHeader from '../../components/page-bands/PageHeader';
-import { company, mapHref, phoneHref } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
+import ContactCall from './parts/ContactCall';
+import ContactOffice from './parts/ContactOffice';
 
 export const metadata = {
   title: 'Get a Free Concrete Estimate | Ironside Developments',
@@ -13,48 +13,26 @@ export const metadata = {
 
 const jsonLd = [breadcrumbSchema('Contact', metadata.path)];
 
-const { street, city, state, zip } = company.address;
-
 export default function ContactView() {
   useSEO(metadata, jsonLd);
 
   return (
-    <>
-      <PageHeader title="Get a free estimate" intro="The fastest way is to call.">
-        <a
-          href={phoneHref}
-          className="font-display text-[2.5rem] leading-none text-ink underline decoration-brass decoration-[3px] underline-offset-8 sm:text-6xl"
+    <div className="on-dark bg-night text-night-body">
+      <div className="lg:grid lg:grid-cols-[45%_1fr]">
+        <ContactCall />
+        <section
+          id="estimate"
+          className="scroll-mt-header px-5 pb-16 pt-9 sm:px-8 sm:pt-12 lg:pb-20 lg:pl-[4.5vw] lg:pr-[4vw] lg:pt-[3vw]"
         >
-          {company.phone}
-        </a>
-      </PageHeader>
-      <section className="band">
-        <div className="page grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-          <div id="estimate">
-            <h2 className="h-section mb-8">Send us the job</h2>
+          <h1 className="text-[11.6vw] leading-[0.95] sm:text-7xl lg:text-[5.6vw]">
+            Get a free estimate
+          </h1>
+          <div className="mt-7 lg:mt-8">
             <EstimateForm />
           </div>
-          <div className="flex flex-col gap-8 lg:pt-2">
-            <div>
-              <h2 className="font-sans text-xl font-bold">Email</h2>
-              <a href={`mailto:${company.email}`} className="text-link break-all text-ink">
-                {company.email}
-              </a>
-            </div>
-            <div>
-              <h2 className="font-sans text-xl font-bold">Office</h2>
-              <address className="mt-2 text-lg not-italic leading-relaxed">
-                {street}
-                <br />
-                {city}, {state} {zip}
-              </address>
-              <a href={mapHref} className="text-link text-ink">
-                Get directions
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+        </section>
+      </div>
+      <ContactOffice />
+    </div>
   );
 }

@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { buildEstimateRequest, jobTypes } from '../../services/requests/RequestEmailService';
 
-const empty = { name: '', phone: '', email: '', address: '', job: jobTypes[0], details: '' };
+const empty = { name: '', phone: '', email: '', address: '', job: '', details: '' };
+
+const neverChanges = () => () => {};
+const jobInAddress = () => new URLSearchParams(window.location.search).get('job');
+const jobInBuiltPage = () => null;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -20,13 +24,17 @@ function check(values) {
 
 /** The estimate form's values, messages and the request once it has been handed to the mail app. */
 export function useEstimateForm() {
-  const [values, setValues] = useState(empty);
+  const [typed, setTyped] = useState(empty);
+  // Read after hydration, so the built page and the browser agree on the first render.
+  const asked = useSyncExternalStore(neverChanges, jobInAddress, jobInBuiltPage);
+  const linked = jobTypes.includes(asked) ? asked : jobTypes[0];
+  const values = { ...typed, job: typed.job || linked };
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null);
 
   const change = (event) => {
     const next = { ...values, [event.target.name]: event.target.value };
-    setValues(next);
+    setTyped(next);
     // Messages already showing clear as they are fixed; new ones wait for the next submit.
     if (Object.keys(errors).length) {
       const current = check(next);
