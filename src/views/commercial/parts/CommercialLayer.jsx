@@ -8,7 +8,7 @@ export default function CommercialLayer({ job }) {
     <section id={job.slug} className="on-dark grid lg:grid-cols-[58fr_42fr]">
       <div className="contents lg:flex lg:flex-col">
         <Photo
-          name="trowel-rider"
+          name={job.photo}
           alt={job.alt}
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="aspect-square w-full object-[50%_62%] sm:aspect-[4/3] lg:aspect-[6/5]"

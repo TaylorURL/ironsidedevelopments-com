@@ -88,6 +88,7 @@ export const siteJobs = [
     slug: 'commercial',
     name: 'Commercial concrete',
     body: 'Building slabs, foundations, and tear-out and replacement for businesses. When a repair has to happen around your hours, tell us and we will plan the pour for it.',
+    photo: 'trowel-rider',
     alt: 'A crew member riding a power trowel across a wet concrete slab',
   },
   {
@@ -109,5 +110,6 @@ export const siteJobs = [
     name: 'Municipal and utility',
     body: 'Concrete for cities, districts and utilities. We are already registered with multiple municipalities across Greater Houston.',
     photo: 'dusk-pour',
+    alt: 'A crew in hard hats standing in a wet slab between bundles of conduit, lit by work lights',
   },
 ];

@@ -7,7 +7,7 @@ export default function MunicipalLayer({ job }) {
     <section id={job.slug} className="on-dark relative">
       <Photo
         name={job.photo}
-        alt="A crew in hard hats standing in a wet slab between bundles of conduit, lit by work lights"
+        alt={job.alt}
         sizes="100vw"
         className="aspect-video w-full object-[0_50%] sm:aspect-[2/1] sm:object-[0_58%] lg:aspect-[2.2/1] lg:object-[0_62%]"
       />

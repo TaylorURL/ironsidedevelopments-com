@@ -48,7 +48,7 @@ export default function EstimateForm() {
           </p>
         </div>
       </form>
-      {sent && <SentRequest text={sent.body} />}
+      {sent && <SentRequest key={sent.body} text={sent.body} />}
     </div>
   );
 }

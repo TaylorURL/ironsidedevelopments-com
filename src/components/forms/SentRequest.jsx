@@ -21,9 +21,7 @@ export default function SentRequest({ text }) {
 
   return (
     <div ref={panel} role="status" className="mt-10 bg-white p-6 text-ink-body sm:p-8">
-      <h3 className="font-display text-[2rem] font-semibold leading-none !text-ink">
-        Did your email app open?
-      </h3>
+      <h2 className="text-[2rem] leading-none !text-ink">Did your email app open?</h2>
       <p className="mt-3 leading-relaxed">
         If not, copy this and send it to{' '}
         <a href={`mailto:${company.email}`} className="font-semibold text-ink underline">
