@@ -4,7 +4,7 @@ import JobChoices from './JobChoices';
 import SentRequest from './SentRequest';
 
 export default function EstimateForm() {
-  const { values, errors, sent, change, submit } = useEstimateForm();
+  const { values, errors, sent, ready, change, submit } = useEstimateForm();
   const field = (id) => ({ id, value: values[id], error: errors[id], onChange: change });
 
   return (
@@ -36,7 +36,11 @@ export default function EstimateForm() {
           />
         </div>
         <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:gap-6">
-          <button type="submit" className="btn btn-vis min-h-[4rem] shrink-0 px-9 text-lg">
+          <button
+            type="submit"
+            disabled={!ready}
+            className="btn btn-vis min-h-[4rem] shrink-0 px-9 text-lg"
+          >
             Email My Request
           </button>
           <p className="max-w-[36ch]">

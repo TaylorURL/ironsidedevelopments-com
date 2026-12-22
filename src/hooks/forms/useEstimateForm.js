@@ -6,6 +6,8 @@ const empty = { name: '', phone: '', email: '', address: '', job: '', details: '
 const neverChanges = () => () => {};
 const jobInAddress = () => new URLSearchParams(window.location.search).get('job');
 const jobInBuiltPage = () => null;
+const inBrowser = () => true;
+const inBuiltPage = () => false;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -27,6 +29,8 @@ export function useEstimateForm() {
   const [typed, setTyped] = useState(empty);
   // Read after hydration, so the built page and the browser agree on the first render.
   const asked = useSyncExternalStore(neverChanges, jobInAddress, jobInBuiltPage);
+  // Until the script runs, the browser would send the form itself and put the visitor's details in the address.
+  const ready = useSyncExternalStore(neverChanges, inBrowser, inBuiltPage);
   const linked = jobTypes.includes(asked) ? asked : jobTypes[0];
   const values = { ...typed, job: typed.job || linked };
   const [errors, setErrors] = useState({});
@@ -56,5 +60,5 @@ export function useEstimateForm() {
     window.location.href = request.mailto;
   };
 
-  return { values, errors, sent, change, submit };
+  return { values, errors, sent, ready, change, submit };
 }
