@@ -1,10 +1,10 @@
 import { company } from '../../constants/companies/CompanyConstants';
 
-/** The company's own drawing. `light` is the cut with white lettering, for dark grounds. */
-export default function Logo({ light = false, className = 'w-36' }) {
+/** The company's own drawing, with white lettering for the dark grounds it sits on. */
+export default function Logo({ className }) {
   return (
     <img
-      src={light ? '/brand/logo-light.webp' : '/brand/logo.webp'}
+      src="/brand/logo-light.webp"
       width="576"
       height="190"
       alt={company.name}

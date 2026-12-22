@@ -1,16 +1,15 @@
-import { ArrowRight, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import FAQList from '../../components/faqs/FAQList';
+import OpenBox from '../../components/layout/OpenBox';
+import EstimateAsks from '../../components/page-bands/EstimateAsks';
 import EstimateBand from '../../components/page-bands/EstimateBand';
-import StandardsBand from '../../components/page-bands/StandardsBand';
 import Photo from '../../components/photos/Photo';
-import ProjectGrid from '../../components/photos/ProjectGrid';
+import WorkReel from '../../components/photos/WorkReel';
 import ReviewQuote from '../../components/reviews/ReviewQuote';
-import ServiceList from '../../components/services/ServiceList';
+import ServiceStage from '../../components/services/ServiceStage';
+import SlabStory from '../../components/standards/SlabStory';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { homeProjects, siteProjects } from '../../constants/projects/ProjectConstants';
+import { siteProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
 
@@ -23,86 +22,103 @@ export const metadata = {
 
 const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
-const featured = [{ ...homeProjects[0], wide: true }, siteProjects[1], homeProjects[1]];
+const coast = siteProjects.at(-1);
 
 export default function HomeView() {
   useSEO(metadata, jsonLd);
 
   return (
-    <>
-      <section className="on-dark bg-night">
-        <div className="lg:grid lg:min-h-[min(44rem,calc(100svh-8rem))] lg:grid-cols-[1fr_1.05fr]">
-          <div className="flex flex-col justify-center px-5 pb-12 pt-12 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-82rem)/2+2rem))] lg:pr-14">
-            <h1 className="h-page max-w-[13ch]">Concrete done right across Greater Houston</h1>
-            <p className="lead mt-6 max-w-[44ch] text-night-body">
-              Driveways, patios and foundations for homeowners. Slabs, piers and site work for
-              builders, businesses and industrial plants.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/contact#estimate" className="btn btn-vis">
-                Get a Free Estimate
-              </Link>
-              <a href={phoneHref} className="btn btn-line-light tabular-nums">
-                <Phone size={iconSize.text} aria-hidden="true" />
+    <div className="bg-night text-night-body">
+      <section className="hero on-dark">
+        <Photo
+          name="dusk-pour"
+          alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
+          phone="dusk-pour-phone"
+          priority
+          className="hero-photo"
+        />
+        <div className="hero-words px-gutter pt-4 lg:p-0">
+          <h1>
+            <OpenBox
+              as="span"
+              drawn
+              label="Concrete"
+              labelClass="block text-[21.5vw] leading-[0.95] sm:text-[18vw] lg:text-[9.4vw]"
+              bodyClass="px-1 pb-5 text-[11.8vw] leading-[0.95] sm:pb-8 sm:text-[12vw] lg:pb-[1.8vw] lg:text-[7.4vw] lg:leading-[0.92]"
+            >
+              done right across <br />
+              Greater Houston
+            </OpenBox>
+          </h1>
+          <p className="mx-auto mt-5 max-w-[44ch] text-center text-lg leading-snug text-white lg:mt-[1.6vw] lg:max-w-[62ch]">
+            Driveways, patios and foundations for homeowners. Slabs, piers and site work for
+            builders, businesses and industrial plants.
+          </p>
+          <EstimateAsks className="mt-[1.6vw] hidden justify-center lg:flex" />
+        </div>
+      </section>
+
+      <ServiceStage />
+
+      <WorkReel />
+
+      <section className="on-dark">
+        <div className="page py-20 lg:py-32">
+          <OpenBox
+            label={company.rating.value}
+            labelClass="block px-2 font-display text-[8rem] font-semibold leading-[0.8] text-white lg:text-[15rem]"
+            bodyClass="px-5 pb-10 pt-6 sm:px-10 lg:px-24 lg:pb-16 lg:pt-10"
+          >
+            <span className="block text-xl font-semibold text-white">
+              on Google, from {company.rating.count} reviews
+            </span>
+            <ReviewQuote
+              name="dennis"
+              large
+              light
+              className="mx-auto mt-8 max-w-[56rem] lg:mt-10"
+            />
+          </OpenBox>
+          <div className="mt-12 grid gap-10 md:grid-cols-2 lg:mt-16 lg:gap-24 lg:px-24">
+            <ReviewQuote name="beth" light />
+            <ReviewQuote name="les" light />
+          </div>
+        </div>
+      </section>
+
+      <SlabStory />
+
+      <section className="on-dark">
+        <h2 className="page pt-20 text-center font-sans text-xl font-semibold lg:pt-28">
+          Our office is near Clear Lake, and we work in these counties
+        </h2>
+        <p className="county-roll">
+          {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
+        </p>
+        <Photo
+          name={coast.photo}
+          alt={coast.alt}
+          sizes="(min-width: 640px) 100vw, 135vw"
+          className="coast-photo"
+        />
+        <div className="page grid gap-10 pb-20 pt-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:pb-28 lg:pt-10">
+          <div className="flex flex-col justify-between gap-6">
+            <h2 className="h-section">Before you call</h2>
+            <p className="text-lg leading-relaxed">
+              Ask us anything about your job
+              <a
+                href={phoneHref}
+                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-white underline decoration-brass decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
+              >
                 {company.phone}
               </a>
-            </div>
-            <p className="mt-8 text-night-body">
-              <span className="font-semibold text-white">{company.rating.value} on Google</span>{' '}
-              from {company.rating.count} reviews
             </p>
           </div>
-          <Photo
-            name="dusk-pour"
-            alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-            sizes="(min-width: 1024px) 51vw, 100vw"
-            priority
-            className="aspect-[4/3] w-full lg:aspect-auto lg:h-full"
-          />
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="page">
-          <h2 className="h-section max-w-[20ch]">From a backyard patio to a plant foundation</h2>
-          <div className="mt-10">
-            <ServiceList />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slab">
-        <div className="page grid gap-10 py-16 lg:grid-cols-[2fr_1fr] lg:gap-20 lg:py-24">
-          <ReviewQuote name="dennis" large />
-          <ReviewQuote name="beth" className="border-t-2 border-brass pt-6 lg:self-end" />
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="page">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="h-section">Some of our work</h2>
-            <Link to="/projects" className="text-link text-ink">
-              See all of our work
-              <ArrowRight size={iconSize.text} aria-hidden="true" />
-            </Link>
-          </div>
-          <ProjectGrid projects={featured} />
-        </div>
-      </section>
-
-      <div className="bg-slab-soft">
-        <StandardsBand />
-      </div>
-
-      <section className="band">
-        <div className="page grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <h2 className="h-section">Before you call</h2>
           <FAQList faqs={homeFAQs} />
         </div>
       </section>
 
       <EstimateBand />
-    </>
+    </div>
   );
 }

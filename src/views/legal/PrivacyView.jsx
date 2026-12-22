@@ -1,5 +1,4 @@
 // The policy must match what the code does. Describe any new tracker, form backend, map or widget here in the same change.
-import PageHeader from '../../components/page-bands/PageHeader';
 import { company } from '../../constants/companies/CompanyConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 
@@ -37,23 +36,33 @@ export default function PrivacyView() {
   useSEO(metadata);
 
   return (
-    <>
-      <PageHeader title="Privacy" />
-      <div className="page flex flex-col gap-10 py-16 lg:py-20">
-        {sections.map((section) => (
-          <section key={section.title} className="max-w-prose">
-            <h2 className="font-sans text-xl font-bold">{section.title}</h2>
-            <p className="mt-2 leading-relaxed">{section.body}</p>
+    <article className="on-dark bg-night text-night-body">
+      <div className="page py-14 lg:py-24">
+        <h1 className="text-[5rem] leading-[0.9] sm:text-[8rem] lg:text-[11rem]">Privacy</h1>
+        <div className="mt-12 lg:mt-20">
+          {sections.map((section) => (
+            <section
+              key={section.title}
+              className="grid gap-x-16 gap-y-3 border-t border-night-line py-9 lg:grid-cols-[1fr_1.5fr] lg:py-12"
+            >
+              <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">{section.title}</h2>
+              <p className="max-w-[58ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+                {section.body}
+              </p>
+            </section>
+          ))}
+          <section className="grid gap-x-16 gap-y-3 border-t border-night-line pt-9 lg:grid-cols-[1fr_1.5fr] lg:pt-12">
+            <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">Questions</h2>
+            <p className="text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+              Send them to{' '}
+              <a href={`mailto:${company.email}`} className="inline-link">
+                {company.email}
+              </a>
+              .
+            </p>
           </section>
-        ))}
-        <p className="max-w-prose leading-relaxed">
-          Questions go to{' '}
-          <a href={`mailto:${company.email}`} className="text-link text-ink">
-            {company.email}
-          </a>
-          .
-        </p>
+        </div>
       </div>
-    </>
+    </article>
   );
 }

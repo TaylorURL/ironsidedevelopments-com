@@ -20,7 +20,6 @@ export const indexable = String(indexFlag ?? 'false') === 'true';
 export const company = {
   legalName: 'Ironside Developments LLC',
   name: 'Ironside Developments',
-  shortName: 'Ironside',
   url: siteUrl,
   phone: '713-701-9015',
   email: 'info@ironsidedevelopments.com',
@@ -44,13 +43,16 @@ export const company = {
     'Waller',
     'Wharton',
   ],
-  /** The Google rating, with the date it was read. */
-  rating: { value: '5.0', count: 15, checked: '2026-12-21' },
+  /** The Google rating as read on 2026-12-21. */
+  rating: { value: '5.0', count: 15 },
   social: {
     facebook: 'https://www.facebook.com/IronsideConcrete/',
     instagram: 'https://www.instagram.com/ironsideconcrete',
   },
 };
+
+/** The company's own claim, published as "over 35 years of industry experience". */
+export const YEARS_OF_EXPERIENCE = 35;
 
 export const phoneHref = `tel:+1${company.phone.replace(/\D/g, '')}`;
 

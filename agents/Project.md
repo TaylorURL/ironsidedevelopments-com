@@ -4,7 +4,7 @@
 
 - Business facts, services, projects, reviews and the FAQ live in `src/constants/<domain>/`. Change them there, never in a view.
 - State only what the company publishes. Leave an unknown fact out: anything on the page is read as the company's word.
-- Quote reviews word for word, first names only, and mark a cut with an ellipsis. Update `rating.count` and `rating.checked` together.
+- Quote reviews word for word, first names only, and mark a cut with an ellipsis. When `rating` changes, change the date in its comment.
 - Name a place or a customer in a photo caption only when the company does.
 
 ## Pages
@@ -13,13 +13,39 @@
 - Markup must render the same on the server and in the browser. Never read `window`, the time or storage while rendering.
 - `useSEO` takes module-level constants, one call per view.
 
+## Look
+
+- Dark pages (`bg-night`), one display serif for headings and quotes (`font-display`), brass for lines, the yellow-green of the crew's shirts (`btn-vis`) for the estimate button only.
+- Colors are custom properties in `src/styles/index.css`, named in `tailwind.config.js`. Put `on-dark` on a dark section, so headings turn white and focus rings show.
+- `px-gutter` (or `.page`) is the side margin of every section and of the header. Never set another one.
+- `OpenBox` is the logo's box around a title. `drawn` draws its lines on load, for the box at the top of a page.
+- `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
+- `EstimateBand` closes every page but contact, privacy and not found. Give it a `title`, a `text` and a `photo` that differs from the page's first photo and from the closing photo of the pages beside it in the menu.
+
+## Header over a photo
+
+- `photoTopPaths` in `src/constants/routes/RouteConstants.js` lists the pages whose first photo runs under the header. Every other page gets the solid header.
+- On a listed page the first section takes `-mt-header`, which pulls it up under the header, and keeps its words below with `pt-header`. The header brings its own shade (`.site-header` in `src/styles/index.css`), so the photo needs no dark top of its own.
+- The header turns solid as soon as the page moves, with no fade, so words never show through it.
+
 ## Estimate requests
 
 - There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
+- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
+- The fields keep their own values (`useEstimateForm` reads them from the form), so what is typed before the script loads survives. The button stays disabled until then.
+- To try the form, block `mailto:` and `window.open` in the page first. It writes to a real business.
 
 ## Photos
 
-- Cut each photo to webp at 480, 800, 1200 and 1600 wide in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
+- Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes (`dusk-pour-2160` is enlarged, because the home page draws it across the whole screen), in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
+- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide (750 where the page loads more photos right below), cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection.
+- Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the files in `public/photos/`, not from the originals, or the names come back.
+- `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.
+
+## Slab drawing
+
+- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
+- Every layer shares one canvas, so they line up when stacked. The scroll effect is CSS alone, at the end of `src/styles/index.css`; without it the slab stands finished beside all the words.
 
 ## Indexing and the preview note
 

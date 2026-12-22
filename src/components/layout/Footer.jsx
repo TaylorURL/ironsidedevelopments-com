@@ -14,9 +14,9 @@ const link =
 export default function Footer({ children }) {
   return (
     <footer className="on-dark bg-night text-night-body">
-      <div className="page grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr] lg:py-20">
-        <div className="flex flex-col items-start gap-5">
-          <Logo light className="w-44" />
+      <div className="page grid grid-cols-2 gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr] lg:py-20">
+        <div className="col-span-2 flex flex-col items-start gap-5 md:col-span-1">
+          <Logo className="w-44" />
           <address className="flex flex-col items-start not-italic">
             <a
               href={phoneHref}
