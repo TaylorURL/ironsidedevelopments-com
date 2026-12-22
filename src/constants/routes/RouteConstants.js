@@ -9,6 +9,16 @@ export const pagePaths = [
   '/privacy',
 ];
 
+/** Pages whose first photo runs up under the header. Any other page gets the solid header. */
+export const photoTopPaths = [
+  '/',
+  '/residential',
+  '/commercial',
+  '/projects',
+  '/about',
+  '/contact',
+];
+
 export const navLinks = [
   { to: '/residential', label: 'Residential' },
   { to: '/commercial', label: 'Commercial' },

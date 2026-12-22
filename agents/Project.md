@@ -13,6 +13,11 @@
 - Markup must render the same on the server and in the browser. Never read `window`, the time or storage while rendering.
 - `useSEO` takes module-level constants, one call per view.
 
+## Header over a photo
+
+- `photoTopPaths` in `src/constants/routes/RouteConstants.js` lists the pages whose first photo runs under the header. Every other page gets the solid header.
+- On a listed page the first section takes `-mt-header`, which pulls it up under the header, and keeps its words below with `pt-header`. The header brings its own shade (`.site-header` in `src/styles/index.css`), so the photo needs no dark top of its own.
+
 ## Estimate requests
 
 - There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
