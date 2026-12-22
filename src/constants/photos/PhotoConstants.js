@@ -16,6 +16,8 @@ const photos = {
   'industrial-forms': { widths: [480, 800, 1200, 1396], width: 1396, height: 1396 },
   'drilled-piers': { widths: [480, 800, 933], width: 933, height: 1920 },
   'power-trowel': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2560 },
+  'terminal-aerial': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
+  'trowel-rider': { widths: [480, 800, 1200], width: 1550, height: 2000 },
 };
 
 /** The attributes an `img` needs for a named photo. */
