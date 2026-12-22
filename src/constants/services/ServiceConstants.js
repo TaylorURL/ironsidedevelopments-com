@@ -33,7 +33,7 @@ export const services = [
     slug: 'civil',
     name: 'Dirt Work and Civil Construction',
     summary: 'Pads and site work, so the ground is ready before the forms go up.',
-    photo: 'rebar-grid',
+    photo: 'form-edge',
     to: '/commercial#civil',
   },
   {
