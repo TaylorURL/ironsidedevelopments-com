@@ -45,8 +45,8 @@
 
 ## Slab drawing
 
-- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
-- Every layer shares one canvas, so they line up when stacked. The scroll effect is CSS alone, at the end of `src/styles/index.css`; without it the slab stands finished beside all the words.
+- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand. Then run `scripts/flatten-slab.mjs`, which makes the WebP copies phones load.
+- Every layer shares one canvas, so they line up when stacked. The motion is at the end of `src/styles/index.css`. With a mouse on a wide screen the scroll drives it; on touch `useStepsReached` marks the layers still waiting and each drops when its step comes up. Without either, the slab stands finished.
 
 ## Concrete and the footer stamp
 

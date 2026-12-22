@@ -7,7 +7,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(brand|photos)/(.*)",
+      "source": "/(brand|photos|slab|concrete)/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800" }
       ]
