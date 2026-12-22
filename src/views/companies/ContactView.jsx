@@ -18,11 +18,11 @@ export default function ContactView() {
 
   return (
     <div className="on-dark bg-night text-night-body">
-      <div className="lg:grid lg:grid-cols-[45%_1fr]">
+      <div className="-mt-header lg:grid lg:grid-cols-[45%_1fr]">
         <ContactCall />
         <section
           id="estimate"
-          className="scroll-mt-header px-5 pb-16 pt-9 sm:px-8 sm:pt-12 lg:pb-20 lg:pl-[4.5vw] lg:pr-[4vw] lg:pt-[3vw]"
+          className="px-5 pb-16 pt-9 sm:px-8 sm:pt-12 lg:pb-20 lg:pl-[4.5vw] lg:pr-[4vw] lg:pt-[calc(var(--header-height)+2.4vw)]"
         >
           <h1 className="text-[11.6vw] leading-[0.95] sm:text-7xl lg:text-[5.6vw]">
             Get a free estimate

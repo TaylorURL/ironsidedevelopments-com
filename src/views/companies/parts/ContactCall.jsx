@@ -7,7 +7,7 @@ const [area, ...rest] = company.phone.split('-');
 /** The phone number in the logo's box, set in the evening sky over a wet slab. */
 export default function ContactCall() {
   return (
-    <div className="relative isolate overflow-hidden bg-[linear-gradient(var(--night-sky)_35%,var(--night))] px-5 pb-[62vw] pt-7 text-center sm:px-8 sm:pb-[52vw] lg:px-[3.5vw] lg:pb-0 lg:pt-[3vw]">
+    <div className="relative isolate overflow-hidden bg-[linear-gradient(var(--night-sky)_35%,var(--night))] px-5 pb-[62vw] pt-[calc(var(--header-height)+1rem)] text-center sm:px-8 sm:pb-[52vw] lg:px-[3.5vw] lg:pb-0 lg:pt-[calc(var(--header-height)+2.4vw)]">
       <Photo
         name="dusk-slab"
         alt="A pump truck's boom reaching over a wide wet slab at sunset"
