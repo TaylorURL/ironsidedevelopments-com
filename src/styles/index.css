@@ -250,6 +250,17 @@
     @apply inset-x-0 bottom-0 h-[3px];
   }
 
+  /* Shades whatever photo lies under the clear header, so its links read on a bright one too. */
+  .site-header::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[190%] opacity-0 transition-opacity duration-300;
+    background: linear-gradient(var(--night), transparent);
+  }
+
+  .site-header.is-clear::before {
+    opacity: 0.86;
+  }
+
   .hero {
     @apply relative isolate -mt-header overflow-hidden pb-[111vw] pt-header sm:pb-[88vw] lg:pb-0;
     background: linear-gradient(var(--night-sky) 40%, var(--night));
