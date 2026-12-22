@@ -1,14 +1,13 @@
-import { Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import FAQList from '../../components/faqs/FAQList';
 import OpenBox from '../../components/layout/OpenBox';
+import EstimateAsks from '../../components/page-bands/EstimateAsks';
+import EstimateBand from '../../components/page-bands/EstimateBand';
 import Photo from '../../components/photos/Photo';
 import WorkReel from '../../components/photos/WorkReel';
 import ReviewQuote from '../../components/reviews/ReviewQuote';
 import ServiceStage from '../../components/services/ServiceStage';
 import { company, phoneHref, standards } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { homeProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
@@ -24,20 +23,6 @@ const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
 const footing = homeProjects[2];
 const patio = homeProjects[3];
-
-function Asks({ className = '' }) {
-  return (
-    <div className={`gap-3 ${className}`}>
-      <Link to="/contact#estimate" className="btn btn-vis">
-        Get a Free Estimate
-      </Link>
-      <a href={phoneHref} className="btn btn-line-light tabular-nums">
-        <Phone size={iconSize.text} aria-hidden="true" />
-        {company.phone}
-      </a>
-    </div>
-  );
-}
 
 function StandardPair({ pair }) {
   return (
@@ -84,7 +69,7 @@ export default function HomeView() {
             Driveways, patios and foundations for homeowners. Slabs, piers and site work for
             builders, businesses and industrial plants.
           </p>
-          <Asks className="mt-[1.6vw] hidden justify-center lg:flex" />
+          <EstimateAsks className="mt-[1.6vw] hidden justify-center lg:flex" />
         </div>
       </section>
 
@@ -177,33 +162,7 @@ export default function HomeView() {
         </div>
       </section>
 
-      <section className="on-dark relative overflow-hidden lg:flex lg:min-h-[52rem] lg:items-center">
-        <Photo
-          name="crew-shirt"
-          alt="The back of a crew member's yellow shirt, printed with the Ironside logo and 713-701-9015"
-          sizes="(min-width: 1024px) 52vw, 100vw"
-          className="close-photo"
-        />
-        <div className="page relative py-14 lg:py-24">
-          <div className="lg:w-[46%]">
-            <h2>
-              <OpenBox
-                as="span"
-                label="Tell us"
-                labelClass="block text-[5rem] leading-[0.95] lg:text-[8rem]"
-                bodyClass="px-3 pb-6 text-[2.9rem] leading-[0.95] lg:pb-9 lg:text-[5.5rem]"
-              >
-                what you want poured
-              </OpenBox>
-            </h2>
-            <p className="mt-7 text-center text-lg leading-relaxed">
-              Estimates are free. Call, or send the address and a few details and we will get back
-              to you.
-            </p>
-            <Asks className="mt-7 flex flex-col justify-center sm:flex-row" />
-          </div>
-        </div>
-      </section>
+      <EstimateBand />
     </div>
   );
 }
