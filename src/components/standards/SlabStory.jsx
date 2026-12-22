@@ -44,7 +44,7 @@ const steps = [
     title: mixStandard.title,
     body: `${mixStandard.body} It is poured over the steel, leveled off and worked smooth.`,
     photo: 'slab-trowel',
-    alt: 'The spinning blades of a ride-on trowel on a fresh gray slab',
+    alt: 'A crew member riding a power trowel across a fresh gray slab',
     caption: 'A ride-on trowel bringing a fresh slab to a smooth finish.',
   },
   { title: oversight.title, body: oversight.body, closing: paperwork },

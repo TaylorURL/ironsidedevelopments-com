@@ -32,9 +32,9 @@ export default function AboutView() {
           sizes="(min-width: 1024px) 100vw, 130vw"
           phone="crew-backs-phone"
           priority
-          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(63vw,calc(100svh-2.25rem))] lg:min-h-[34rem] lg:object-[50%_37%] lg:[@media(max-height:799px)]:object-[50%_28%]"
+          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(64.4vw,calc(100svh-1rem))] lg:min-h-[34rem] lg:object-[50%_34%] lg:[@media(max-height:799px)]:object-[50%_21%]"
         />
-        <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pb-8 lg:pr-9 lg:pt-10">
+        <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pb-12 lg:pr-9 lg:pt-10">
           <h1 className="pl-gutter text-[min(12.2vw,5.5rem)] leading-[0.95] lg:text-[min(5.4vw,6rem)]">
             The crew behind <br />
             your concrete
