@@ -30,7 +30,7 @@ export default function ContactOffice() {
           <h2 className="font-sans text-lg font-semibold">Email</h2>
           <a
             href={`mailto:${company.email}`}
-            className="mt-1 inline-flex min-h-control items-center font-display text-[min(1.9rem,7vw)] font-semibold text-white underline decoration-brass decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-white lg:text-[min(2.3vw,2.25rem)]"
+            className="mt-1 inline-flex min-h-control items-center font-display text-[min(1.9rem,6.2vw)] font-semibold text-white underline decoration-brass decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-white lg:text-[min(2.3vw,2.25rem)]"
           >
             {company.email}
           </a>

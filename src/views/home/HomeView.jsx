@@ -111,7 +111,7 @@ export default function HomeView() {
               Ask us anything about your job
               <a
                 href={phoneHref}
-                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-ink underline decoration-ink/40 decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
+                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-ink underline decoration-ink-line decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
               >
                 {company.phone}
               </a>

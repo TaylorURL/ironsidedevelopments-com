@@ -75,6 +75,6 @@ def save(pixels, name, quality):
 
 OUT.mkdir(exist_ok=True)
 tile()
-stamp(2400, 860, 2190)
-stamp(1440, 516, 1314)
+stamp(2400, 800, 2190)
+stamp(1440, 480, 1314)
 stamp(900, 380, 816)

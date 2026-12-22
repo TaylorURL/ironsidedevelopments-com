@@ -48,7 +48,7 @@ export default function PhotoViewer({ projects, index, onMove, onClose }) {
     >
       {open && (
         <div className="flex h-full flex-col">
-          <div className="flex min-h-0 flex-1 items-center justify-center p-0 md:px-8 md:pt-8">
+          <div className="flex min-h-0 flex-1 items-center justify-center p-0 md:px-8 md:pt-8 [@media(max-height:500px)]:pt-0">
             <img
               key={project.photo}
               {...picture}
@@ -58,11 +58,13 @@ export default function PhotoViewer({ projects, index, onMove, onClose }) {
               style={{ maxWidth: `min(100%, ${picture.width}px)` }}
             />
           </div>
-          <div className="flex flex-col gap-5 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 md:flex-row md:items-end md:justify-between md:px-8 md:py-7">
+          <div className="flex flex-col gap-5 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 md:flex-row md:items-end md:justify-between md:px-8 md:py-7 [@media(max-height:500px)]:flex-row [@media(max-height:500px)]:items-center [@media(max-height:500px)]:justify-between [@media(max-height:500px)]:py-2">
             <div>
               <div aria-live="polite">
-                <h2 className="text-[2rem] leading-none md:text-[2.75rem]">{project.title}</h2>
-                <p className="mt-2">{project.body}</p>
+                <h2 className="text-[2rem] leading-none md:text-[2.75rem] [@media(max-height:500px)]:text-[1.5rem]">
+                  {project.title}
+                </h2>
+                <p className="mt-2 [@media(max-height:500px)]:hidden">{project.body}</p>
               </div>
               <Link
                 to={`/contact?job=${encodeURIComponent(project.job)}#estimate`}

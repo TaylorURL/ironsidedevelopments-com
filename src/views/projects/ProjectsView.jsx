@@ -21,7 +21,7 @@ const jsonLd = [breadcrumbSchema('Our Work', metadata.path)];
 const crew = homeProjects[1];
 
 const socialLink =
-  'underline decoration-ink/40 decoration-2 underline-offset-[0.14em] transition-colors duration-150 hover:decoration-ink';
+  'underline decoration-ink-line decoration-2 underline-offset-[0.14em] transition-colors duration-150 hover:decoration-ink';
 
 export default function ProjectsView() {
   useSEO(metadata, jsonLd);

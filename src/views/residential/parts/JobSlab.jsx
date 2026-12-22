@@ -83,7 +83,7 @@ function JobPanel({ job }) {
           <p className="max-w-[40ch] text-lg leading-relaxed">{job.body}</p>
           <Link
             to={`/contact?job=${encodeURIComponent(option)}#estimate`}
-            className="mt-4 inline-flex min-h-control items-center gap-3 font-semibold text-ink underline decoration-brass decoration-2 underline-offset-[6px] after:absolute after:inset-0 group-hover:decoration-ink"
+            className="mt-4 inline-flex min-h-control items-center gap-3 font-semibold text-ink underline decoration-ink-line decoration-2 underline-offset-[6px] after:absolute after:inset-0 group-hover:decoration-ink"
           >
             {ask}
             <ArrowRight

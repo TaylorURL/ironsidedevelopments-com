@@ -7,7 +7,7 @@ export default function JobEstimateLink({ job, light = false, className = '', ch
   return (
     <Link
       to={`/contact?job=${encodeURIComponent(job)}#estimate`}
-      className={`text-link group ${light ? 'text-ink decoration-ink/40' : 'text-white'} ${className}`}
+      className={`text-link group ${light ? 'text-ink !decoration-ink-line hover:!decoration-ink' : 'text-white'} ${className}`}
     >
       {children}
       <ArrowRight

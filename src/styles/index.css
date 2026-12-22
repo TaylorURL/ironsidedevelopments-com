@@ -32,6 +32,7 @@
   --paper: #ffffff;
   --slab: #d6d7d2;
   --joint: #85877f;
+  --ink-line: rgba(28, 29, 27, 0.35);
   --ink: #1c1d1b;
   --ink-hover: #3a3c37;
   --ink-body: #353733;
@@ -154,6 +155,7 @@
 
   /* Finished concrete. The grain is multiplied over the color, so a hover can still change it. */
   .concrete {
+    --focus: var(--ink);
     background: var(--slab) url('/concrete/tile.webp') 0 0 / 384px;
     background-blend-mode: multiply;
   }

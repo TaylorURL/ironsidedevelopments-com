@@ -13,7 +13,7 @@ export default function ContactCall() {
         sizes="(min-width: 1024px) 60vw, 100vw"
         phone="dusk-slab-phone"
         priority
-        className="absolute inset-x-0 bottom-0 -z-10 h-[68vw] w-full bg-transparent object-[50%_70%] [mask-image:linear-gradient(transparent,#000_30%)] sm:h-[56vw] lg:h-[60%] lg:object-[60%_78%]"
+        className="absolute inset-x-0 bottom-0 -z-10 h-[68vw] w-full bg-transparent object-[50%_70%] [mask-image:linear-gradient(transparent,#000_30%)] sm:h-[56vw] lg:h-[calc(100%-22vw)] lg:object-[60%_78%] lg:[@media(min-aspect-ratio:17/10)]:object-[60%_55%]"
       />
       <a href={phoneHref} className="group block text-white">
         <OpenBox

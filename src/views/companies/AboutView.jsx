@@ -103,7 +103,7 @@ export default function AboutView() {
 
       <section className="on-dark relative overflow-hidden bg-[linear-gradient(var(--night-sky)_70%,var(--night))]">
         <div className="page flex flex-col pb-16 lg:block lg:py-24">
-          <div className="relative z-10 -mx-5 bg-night px-gutter pb-10 pt-4 sm:-mx-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
+          <div className="relative z-10 -mx-5 bg-night px-gutter pb-10 pt-14 sm:-mx-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
             <h2 className="h-section">Where we work</h2>
             <p className="mt-6 text-lg leading-relaxed">
               {company.counties.length} counties around Houston and down the coast. Our office is
