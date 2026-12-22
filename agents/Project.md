@@ -48,10 +48,9 @@
 - `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand. Then run `scripts/flatten-slab.mjs`, which makes the WebP copies phones load.
 - Every layer shares one canvas, so they line up when stacked. The motion is at the end of `src/styles/index.css`. With a mouse on a wide screen the scroll drives it; on touch `useStepsReached` marks the layers still waiting and each drops when its step comes up. Without either, the slab stands finished.
 
-## Concrete and the footer stamp
+## Concrete
 
-- `scripts/press-stamp.py` draws `public/concrete/`: the repeating grain and the logo pressed into the footer's slab. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the files by hand.
-- Its `SLAB` color must match `--slab` in `src/styles/index.css`, or the stamp stops matching the panels around it.
+- `scripts/draw-concrete.py` draws the repeating grain in `public/concrete/`. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the file by hand.
 
 ## Indexing and the preview note
 

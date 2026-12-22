@@ -4,6 +4,7 @@ import { company, mapHref, phoneHref } from '../../constants/companies/CompanyCo
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
 import { services } from '../../constants/services/ServiceConstants';
+import Logo from './Logo';
 
 const { street, city, state, zip } = company.address;
 const [road, suite] = street.split(', ');
@@ -24,7 +25,7 @@ function Heading({ children }) {
   return <h2 className="font-sans text-base font-bold">{children}</h2>;
 }
 
-/** A finished slab, cut into panels, with the company's name pressed into it the way a contractor signs one. */
+/** A finished slab, cut into panels, over a dark strip with the logo and the legal name. */
 export default function Footer({ children }) {
   return (
     <footer className="slab-joints text-ink-body">
@@ -99,32 +100,13 @@ export default function Footer({ children }) {
         </div>
       </div>
 
-      <div className="concrete slab-panel">
-        <Link to="/" className="block">
-          <picture>
-            <source
-              media="(max-width: 639px)"
-              srcSet="/concrete/stamp-900.webp"
-              width="900"
-              height="380"
-            />
-            <img
-              src="/concrete/stamp-1440.webp"
-              srcSet="/concrete/stamp-1440.webp 1440w, /concrete/stamp-2400.webp 2400w"
-              sizes="100vw"
-              width="2400"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              alt={`${company.name}, Concrete and Construction. Home page`}
-              className="h-auto w-full"
-            />
-          </picture>
-        </Link>
-      </div>
-
-      <div className="concrete slab-panel">
-        <p className="page py-4">{company.legalName}. Insured, bonded and registered.</p>
+      <div className="on-dark bg-night text-night-body">
+        <div className="page flex flex-col items-start gap-6 py-9 sm:flex-row sm:items-center sm:justify-between lg:py-10">
+          <Link to="/" className="inline-block">
+            <Logo className="h-auto w-48 lg:w-56" />
+          </Link>
+          <p>{company.legalName}. Insured, bonded and registered.</p>
+        </div>
         {children}
       </div>
     </footer>
