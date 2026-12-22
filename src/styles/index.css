@@ -31,7 +31,6 @@
   /* Cured concrete, the sky over a dusk pour, the brass line of the logo, and the yellow of the crew's shirts. */
   --paper: #ffffff;
   --slab: #dfe1de;
-  --slab-soft: #f1f2f0;
   --ink: #1c1d1b;
   --ink-body: #353733;
   --ink-muted: #565953;
@@ -40,16 +39,13 @@
   --night-body: #bcc5d1;
   --night-sky: #122a4e;
   --night-line: rgba(255, 255, 255, 0.18);
-  --line: #cbcec8;
-  --line-field: #7f837b;
   --brass: #a29269;
-  /* The logo's brass fails as text on white; this step passes on white and on slab. */
-  --brass-deep: #655735;
   --vis: #d8f21c;
   --vis-hover: #e6fb55;
   --danger: #a91b1b;
-  --danger-surface: #fdf1f1;
 
+  /* The one side margin of every section, so words and logo share an edge. */
+  --gutter: 1.25rem;
   --header-height: 4.5rem;
   --control-height: 2.75rem;
   /* Space kept under the page for the phone action rail; zero where the rail is hidden. */
@@ -57,8 +53,15 @@
   --focus: #1c1d1b;
 }
 
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
 @media (min-width: 1024px) {
   :root {
+    --gutter: 4vw;
     --header-height: 5.5rem;
     --rail-height: 0rem;
   }
@@ -143,23 +146,11 @@
 
 @layer components {
   .page {
-    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8;
-  }
-
-  .band {
-    @apply py-16 lg:py-24;
-  }
-
-  .h-page {
-    @apply text-[3.25rem] leading-[0.98] sm:text-7xl lg:text-[5.5rem];
+    @apply w-full px-gutter;
   }
 
   .h-section {
     @apply text-[2.75rem] leading-none sm:text-6xl lg:text-[4.5rem];
-  }
-
-  .lead {
-    @apply max-w-prose text-lg leading-relaxed;
   }
 
   .btn {
@@ -174,33 +165,17 @@
     @apply bg-vis text-ink hover:bg-vis-hover;
   }
 
-  .btn-line {
-    @apply border-ink text-ink hover:bg-ink hover:text-white;
-  }
-
   .btn-line-light {
     @apply border-white/60 text-white hover:border-white hover:bg-white hover:text-ink;
   }
 
+  /* A link inside a sentence, on a dark ground. */
+  .inline-link {
+    @apply font-semibold text-white underline decoration-brass decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-current;
+  }
+
   .text-link {
     @apply inline-flex min-h-control items-center gap-2 font-semibold underline decoration-brass decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-current;
-  }
-
-  /* The box around the logo's second line, open at the top where the label sits. */
-  .bracket {
-    @apply relative border-2 border-t-0 border-brass;
-  }
-
-  .bracket-top {
-    @apply flex items-center gap-4;
-    /* Centers the label's rules on the box's missing top edge. */
-    transform: translateY(-50%);
-  }
-
-  .bracket-top::before,
-  .bracket-top::after {
-    content: '';
-    @apply h-0.5 flex-1 bg-brass;
   }
 
   /* The logo's box: the top edge breaks around a label. Each edge is its own bar, so it can be drawn. */
@@ -253,12 +228,18 @@
   /* Shades whatever photo lies under the clear header, so its links read on a bright one too. */
   .site-header::before {
     content: '';
-    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[130%] opacity-0 transition-opacity duration-300;
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[130%] opacity-0;
     background: linear-gradient(var(--night) 40%, transparent);
+  }
+
+  /* Only clearing fades: going solid is instant, so words never show through behind the logo. */
+  .site-header.is-clear {
+    @apply transition-colors duration-300;
   }
 
   .site-header.is-clear::before {
     opacity: 0.72;
+    transition: opacity 300ms;
   }
 
   .hero {
@@ -306,7 +287,7 @@
     .hero-words {
       @apply absolute;
       left: 38.5vw;
-      right: 4vw;
+      right: var(--gutter);
       top: calc(var(--header-height) + 0.6vw);
     }
   }
@@ -338,14 +319,14 @@
   }
 
   .county-roll {
-    @apply mt-6 px-5 text-center font-display text-[12.4vw] font-semibold leading-none text-white sm:text-[9vw] lg:mt-8 lg:text-[6.1vw];
+    @apply mt-6 px-gutter text-center font-display text-[12.4vw] font-semibold leading-none text-white sm:text-[9vw] lg:mt-8 lg:text-[5.9vw];
     text-wrap: balance;
   }
 
-  /* The pad comes up out of the ground under the names and goes back into it. */
-  .pad-photo {
+  /* The coast comes up out of the dark under the names and goes back into it. */
+  .coast-photo {
     @apply mt-2 aspect-[4/3] w-full bg-transparent sm:aspect-[2/1] lg:aspect-[5/2];
-    object-position: 50% 60%;
+    object-position: 50% 12%;
     mask-image: linear-gradient(transparent, #000 34%, #000 72%, transparent);
   }
 
@@ -404,16 +385,6 @@
     }
   }
 
-  .field {
-    @apply min-h-[3rem] w-full rounded-sm border border-line-field bg-paper px-4 py-2.5 text-ink transition-colors duration-150 hover:border-ink;
-    /* iOS zooms the page into any field set smaller than 16px. */
-    font-size: max(1rem, 16px);
-  }
-
-  .field[aria-invalid='true'] {
-    @apply border-danger;
-  }
-
   /* The safe-area padding clears the phone home indicator. */
   .action-rail {
     @apply fixed inset-x-0 bottom-0 z-30 border-t border-night-line bg-night lg:hidden;
@@ -453,7 +424,7 @@
 }
 
 .slab-heading {
-  padding: 4rem 1.25rem 1.25rem;
+  padding: 4rem var(--gutter) 1.25rem;
   font-size: 3.5rem;
   line-height: 0.95;
 }
@@ -520,7 +491,7 @@
 
 .slab-steps {
   /* Room at the foot, so the last words clear the action rail while the drawing is still pinned. */
-  padding: 0 1.25rem calc(var(--rail-height) + 0.5rem);
+  padding: 0 var(--gutter) calc(var(--rail-height) + 0.5rem);
   view-timeline: --slab block;
 }
 
@@ -550,8 +521,8 @@
   aspect-ratio: 13 / 5;
 }
 
-.slab-proof[src*='crew-pour'] {
-  object-position: 50% 75%;
+.slab-proof[src*='dusk-slab'] {
+  object-position: 50% 82%;
 }
 
 .slab-closing {
@@ -565,11 +536,6 @@
 }
 
 @media (min-width: 640px) {
-  .slab-heading,
-  .slab-steps {
-    padding-inline: 2rem;
-  }
-
   .slab-stage {
     height: 46svh;
     justify-content: center;
@@ -598,7 +564,7 @@
     --panel: max(38rem, calc(100svh - var(--header-height)));
     display: grid;
     grid-template: auto 1fr / clamp(20rem, 29vw, 26rem) 1fr;
-    padding-left: max(2rem, calc((100vw - 82rem) / 2 + 2rem));
+    padding-left: var(--gutter);
   }
 
   .slab-heading {

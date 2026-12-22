@@ -11,13 +11,12 @@ export default {
     extend: {
       colors: {
         paper: token('paper'),
-        slab: { DEFAULT: token('slab'), soft: token('slab-soft') },
+        slab: token('slab'),
         ink: { DEFAULT: token('ink'), body: token('ink-body'), muted: token('ink-muted') },
-        night: { DEFAULT: token('night'), raised: token('night-raised'), body: token('night-body'), line: token('night-line') },
-        line: { DEFAULT: token('line'), field: token('line-field') },
-        brass: { DEFAULT: token('brass'), deep: token('brass-deep') },
+        night: { DEFAULT: token('night'), raised: token('night-raised'), sky: token('night-sky'), body: token('night-body'), line: token('night-line') },
+        brass: token('brass'),
         vis: { DEFAULT: token('vis'), hover: token('vis-hover') },
-        danger: { DEFAULT: token('danger'), surface: token('danger-surface') },
+        danger: token('danger'),
       },
       fontFamily: {
         sans: ['Libre Franklin', 'Libre Franklin Fallback', 'system-ui', 'sans-serif'],
@@ -25,7 +24,7 @@ export default {
       },
       minHeight: { control: token('control-height') },
       minWidth: { control: token('control-height') },
-      spacing: { header: token('header-height') },
+      spacing: { header: token('header-height'), gutter: token('gutter') },
       maxWidth: { prose: '66ch' },
     },
   },

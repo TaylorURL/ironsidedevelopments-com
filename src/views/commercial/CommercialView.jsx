@@ -34,8 +34,8 @@ export default function CommercialView() {
       <EstimateBand
         title="Have a set of plans?"
         text="Call or email with the scope, the site and your bid date."
-        photo="crew-pour"
-        alt="Three crew members in yellow Ironside shirts pouring a foundation beside a pump truck"
+        photo="tank-terminal"
+        alt="White domed storage tanks at a coastal terminal, seen from the air"
       />
     </div>
   );

@@ -29,12 +29,13 @@ export default function AboutView() {
         <Photo
           name="crew-backs"
           alt="Three crew members in yellow Ironside shirts at the edge of a foundation, with steel laid and a pump hose overhead"
-          sizes="(min-width: 1024px) 100vw, 190vw"
+          sizes="(min-width: 1024px) 100vw, 130vw"
+          phone="crew-backs-phone"
           priority
-          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[63vw] lg:object-[50%_28%]"
+          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(63vw,calc(100svh-2.25rem))] lg:min-h-[34rem] lg:object-[50%_62%]"
         />
-        <div className="relative -mt-14 w-fit bg-night pr-5 pt-6 sm:-mt-20 sm:pr-8 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-9 lg:pt-10">
-          <h1 className="pl-5 text-[min(12.2vw,5.5rem)] leading-[0.95] sm:pl-8 lg:pl-[max(2rem,calc((100vw-82rem)/2+2rem))] lg:text-[min(5.4vw,6rem)]">
+        <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pr-9 lg:pt-10">
+          <h1 className="pl-gutter text-[min(12.2vw,5.5rem)] leading-[0.95] lg:text-[min(5.4vw,6rem)]">
             The crew behind <br />
             your concrete
           </h1>
@@ -81,7 +82,7 @@ export default function AboutView() {
             alt="Reinforcing steel tied in a grid across a long formed slab, ready for concrete"
             className="aspect-[4/3] w-full object-[60%_50%] sm:aspect-[2/1] lg:aspect-[2.2/1]"
           />
-          <h2 className="h-section absolute bottom-0 right-0 bg-night pb-1 pl-8 pr-5 pt-6 sm:pr-8 lg:pl-12 lg:pr-[max(2rem,calc((100vw-82rem)/2+2rem))] lg:pt-10">
+          <h2 className="h-section absolute bottom-0 right-0 bg-night pb-1 pl-8 pr-gutter pt-6 lg:pl-12 lg:pt-10">
             How we build
           </h2>
         </div>
@@ -102,15 +103,12 @@ export default function AboutView() {
 
       <section className="on-dark relative overflow-hidden bg-[linear-gradient(var(--night-sky)_70%,var(--night))]">
         <div className="page flex flex-col pb-16 lg:block lg:py-24">
-          <div className="relative z-10 -mx-5 bg-night px-5 pb-10 pt-4 sm:-mx-8 sm:px-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
+          <div className="relative z-10 -mx-5 bg-night px-gutter pb-10 pt-4 sm:-mx-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
             <h2 className="h-section">Where we work</h2>
             <p className="mt-6 text-lg leading-relaxed">
               {company.counties.length} counties around Houston and down the coast. Our office is
               near Clear Lake, at{' '}
-              <a
-                href={mapHref}
-                className="font-semibold text-white underline decoration-brass decoration-2 underline-offset-4"
-              >
+              <a href={mapHref} className="inline-link">
                 {addressLine}
               </a>
               .
@@ -121,7 +119,7 @@ export default function AboutView() {
       </section>
 
       <EstimateBand
-        title="Put this crew on your job"
+        title="What are you building?"
         photo="industrial-forms"
         alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
       />

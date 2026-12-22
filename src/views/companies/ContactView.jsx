@@ -22,7 +22,7 @@ export default function ContactView() {
         <ContactCall />
         <section
           id="estimate"
-          className="px-5 pb-16 pt-9 sm:px-8 sm:pt-12 lg:pb-20 lg:pl-[4.5vw] lg:pr-[4vw] lg:pt-[calc(var(--header-height)+2.4vw)]"
+          className="px-gutter pb-16 pt-9 sm:pt-12 lg:pb-20 lg:pl-[4.5vw] lg:pr-gutter lg:pt-[calc(var(--header-height)+2.4vw)]"
         >
           <h1 className="text-[11.6vw] leading-[0.95] sm:text-7xl lg:text-[5.6vw]">
             Get a free estimate

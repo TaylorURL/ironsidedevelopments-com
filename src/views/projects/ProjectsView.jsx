@@ -32,7 +32,7 @@ export default function ProjectsView() {
   return (
     <>
       <div className="on-dark overflow-x-clip bg-night text-night-body">
-        <section className="-mt-header px-5 pt-[calc(var(--header-height)+1rem)] md:px-[4vw] md:pt-[calc(var(--header-height)+1.6vw)]">
+        <section className="-mt-header px-gutter pt-[calc(var(--header-height)+1rem)] md:pt-[calc(var(--header-height)+1.6vw)]">
           <OpenBox
             drawn
             label={<h1 className="leading-[0.8]">Our work</h1>}
@@ -52,7 +52,7 @@ export default function ProjectsView() {
           </OpenBox>
         </section>
 
-        <div className="flex justify-between px-5 pt-16 md:px-[4vw] md:pt-[5.5vw]">
+        <div className="flex justify-between px-gutter pt-16 md:pt-[5.5vw]">
           <HungPhoto
             {...hang(1)}
             shape="aspect-square"
@@ -65,7 +65,7 @@ export default function ProjectsView() {
           />
         </div>
 
-        <div className="pt-16 md:flex md:justify-between md:px-[4vw] md:pt-[9vw]">
+        <div className="pt-16 md:flex md:justify-between md:px-gutter md:pt-[9vw]">
           <HungPhoto
             {...hang(3)}
             className="flex flex-col items-end md:mt-[6vw] md:block md:w-[--wide]"
@@ -85,7 +85,7 @@ export default function ProjectsView() {
           shape="aspect-square md:aspect-[5/4] object-[50%_66%]"
           notch="left-0"
           className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[4vw] md:pt-[9.5vw]"
-          captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-[4vw] md:pr-0"
+          captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-gutter md:pr-0"
         />
 
         <HungPhoto
@@ -100,7 +100,7 @@ export default function ProjectsView() {
           shape="aspect-[16/10] md:aspect-[16/9]"
           notch="left-0"
           className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[2.5vw] md:pt-[9.5vw]"
-          captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-[4vw] md:pr-0"
+          captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-gutter md:pr-0"
         />
 
         <HungPhoto
@@ -108,14 +108,14 @@ export default function ProjectsView() {
           shape="aspect-[4/3]"
           notch="left-0"
           className="relative pt-16 md:pt-[9.5vw]"
-          captionClass="mt-4 px-5 md:absolute md:bottom-0 md:right-0 md:mt-0 md:w-[36vw] md:bg-night md:py-[2.5vw] md:pl-[3vw] md:pr-[4vw]"
+          captionClass="mt-4 px-5 md:absolute md:bottom-0 md:right-0 md:mt-0 md:w-[36vw] md:bg-night md:py-[2.5vw] md:pl-[3vw] md:pr-gutter"
         />
 
         <HungPhoto
           {...hang(9)}
           shape="aspect-[3/2] md:aspect-[2560/1162]"
           zoom={1.5}
-          className="pt-16 md:px-[4vw] md:pt-[9.5vw]"
+          className="pt-16 md:px-gutter md:pt-[9.5vw]"
           captionClass="mt-4 px-5 md:mt-[2vw] md:flex md:items-end md:justify-between md:gap-8 md:px-0"
         />
 
@@ -125,10 +125,10 @@ export default function ProjectsView() {
           shape="aspect-[4/5] md:aspect-video object-[56%_50%]"
           zoom={2.25}
           className="flex flex-col-reverse pt-16 md:pt-[9.5vw]"
-          captionClass="mb-6 px-5 md:mb-[2.5vw] md:px-[4vw] [&>p]:max-w-none"
+          captionClass="mb-6 px-gutter md:mb-[2.5vw] [&>p]:max-w-none"
         />
 
-        <p className="px-5 py-20 font-display text-[2.75rem] font-semibold leading-[1.05] text-white md:px-[4vw] md:py-[9vw] md:text-[6.6vw] [text-wrap:balance]">
+        <p className="px-gutter py-20 font-display text-[2.75rem] font-semibold leading-[1.05] text-white md:py-[9vw] md:text-[6.6vw] [text-wrap:balance]">
           Newer jobs go up on{' '}
           <a href={company.social.facebook} className={socialLink}>
             Facebook

@@ -8,7 +8,7 @@ import { useScrolled } from '../../hooks/layout/useScrolled';
 import Logo from './Logo';
 
 const deskLink = ({ isActive }) =>
-  `inline-flex min-h-control items-center border-b-2 font-semibold text-white transition-colors duration-150 ${
+  `inline-flex min-h-control items-center whitespace-nowrap border-b-2 font-semibold text-white transition-colors duration-150 ${
     isActive ? 'border-brass' : 'border-transparent hover:border-white/60'
   }`;
 
@@ -21,7 +21,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   const { pathname } = useLocation();
-  const scrolled = useScrolled(60);
+  const scrolled = useScrolled(8);
   const close = () => setOpen(false);
   // A trailing slash reaches the same page, so it must reach the same header.
   const overPhoto = photoTopPaths.includes(pathname.replace(/(.)\/$/, '$1'));
@@ -40,16 +40,14 @@ export default function Header() {
 
   return (
     <header
-      className={`site-header on-dark sticky top-0 z-40 h-header transition-colors duration-300 ${
-        clear ? 'is-clear bg-transparent' : 'bg-night'
-      }`}
+      className={`site-header on-dark sticky top-0 z-40 h-header ${clear ? 'is-clear' : 'bg-night'}`}
     >
-      <div className="page flex h-full items-center justify-between gap-6 lg:max-w-none lg:px-[4vw]">
+      <div className="page flex h-full items-center justify-between gap-6 lg:px-gutter">
         <Link to="/" onClick={close} className="shrink-0">
-          <Logo light className="w-32 lg:w-40" />
+          <Logo className="w-32 lg:w-36 xl:w-40" />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-9 lg:flex">
+        <nav aria-label="Main" className="hidden gap-5 lg:flex xl:gap-9">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={deskLink}>
               {link.label}
@@ -57,10 +55,10 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7">
           <a
             href={phoneHref}
-            className="inline-flex min-h-control items-center gap-2.5 text-lg font-semibold tabular-nums text-white underline-offset-[6px] hover:underline"
+            className="inline-flex min-h-control items-center gap-2.5 font-semibold tabular-nums xl:text-lg text-white underline-offset-[6px] hover:underline"
           >
             <Phone size={iconSize.text} aria-hidden="true" />
             {company.phone}

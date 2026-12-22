@@ -41,8 +41,8 @@ const steps = [
   {
     title: mixStandard.title,
     body: `${mixStandard.body} Once it is placed, the crew brings the fresh slab to a smooth finish.`,
-    photo: 'crew-pour',
-    alt: 'Three crew members in yellow Ironside shirts pouring a foundation beside a pump truck',
+    photo: 'dusk-slab',
+    alt: "A pump truck's boom reaching over a wide wet slab at sunset",
   },
   { title: oversight.title, body: oversight.body, closing: paperwork },
 ];

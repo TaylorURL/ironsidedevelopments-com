@@ -1,1 +1,1 @@
-export const iconSize = { small: 16, text: 18, large: 22 };
+export const iconSize = { text: 18, large: 22 };

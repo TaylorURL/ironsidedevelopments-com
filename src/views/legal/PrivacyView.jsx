@@ -55,10 +55,7 @@ export default function PrivacyView() {
             <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">Questions</h2>
             <p className="text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
               Send them to{' '}
-              <a
-                href={`mailto:${company.email}`}
-                className="font-semibold text-white underline decoration-brass decoration-2 underline-offset-[6px] hover:decoration-current"
-              >
+              <a href={`mailto:${company.email}`} className="inline-link">
                 {company.email}
               </a>
               .

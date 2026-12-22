@@ -46,43 +46,37 @@ export const services = [
   },
 ];
 
-/** Work for homeowners, each with the review from that kind of job. */
+/** Work for homeowners. */
 export const homeJobs = [
   {
     slug: 'driveways',
     name: 'Driveways',
     body: 'New driveways, full replacements and extensions when you need room for one more truck.',
-    review: 'michelle',
   },
   {
     slug: 'patios',
     name: 'Patios',
     body: 'Backyard and waterfront patios, poured to fit the house and the yard.',
-    review: 'paul',
   },
   {
     slug: 'foundations',
     name: 'Foundations and house pads',
     body: 'The pad and the foundation for a custom home, from the dirt work to the finished slab.',
-    review: 'leah',
   },
   {
     slug: 'garages',
     name: 'Garage and shop slabs',
     body: 'Slabs for garages, shops and metal buildings.',
-    review: 'beth',
   },
   {
     slug: 'sidewalks',
     name: 'Sidewalks',
     body: 'Walks poured on their own or along with the driveway.',
-    review: 'brian',
   },
   {
     slug: 'repairs',
     name: 'Repairs and replacements',
     body: 'Broken sections, damaged pillars and other concrete that has seen better days.',
-    review: 'kelly',
   },
 ];
 
@@ -92,7 +86,6 @@ export const siteJobs = [
     slug: 'commercial',
     name: 'Commercial concrete',
     body: 'Building slabs, foundations, and tear-out and replacement for businesses. When a repair has to happen around your hours, tell us and we will plan the pour for it.',
-    photo: 'power-trowel',
     alt: 'A crew member riding a power trowel across a wet concrete slab',
   },
   {
@@ -114,6 +107,5 @@ export const siteJobs = [
     name: 'Municipal and utility',
     body: 'Concrete for cities, districts and utilities. We are already registered with multiple municipalities across Greater Houston.',
     photo: 'dusk-pour',
-    alt: 'Two concrete pump trucks reaching over a wide wet slab at sunset',
   },
 ];

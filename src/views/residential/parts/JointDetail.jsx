@@ -21,7 +21,7 @@ function Detail({ title, place, className = '', ...photo }) {
 export default function JointDetail() {
   return (
     <section id="specialty" className="on-dark bg-night">
-      <div className="px-5 pt-20 sm:px-8 lg:px-[4vw] lg:pt-32">
+      <div className="px-gutter pt-20 lg:pt-32">
         <h2 className="text-[3.5rem] leading-[0.95] sm:text-[5.5rem] lg:whitespace-nowrap lg:text-[6.25vw]">
           Architectural and specialty concrete
         </h2>

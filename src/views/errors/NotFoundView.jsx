@@ -13,7 +13,7 @@ export default function NotFoundView() {
   useSEO(metadata);
 
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-night px-5 pb-[98vw] pt-10 text-night-body sm:px-8 sm:pb-[70vw] lg:min-h-[max(48rem,calc(100svh-var(--header-height)))] lg:px-[4vw] lg:pb-0 lg:pt-[2vw]">
+    <section className="on-dark relative isolate overflow-hidden bg-night px-gutter pb-[98vw] pt-10 text-night-body sm:pb-[70vw] lg:min-h-[max(48rem,calc(100svh-var(--header-height)))] lg:pb-0 lg:pt-[2vw]">
       <Photo
         name="tear-out"
         alt="A skid steer with a breaker behind a field of broken concrete"
@@ -27,10 +27,7 @@ export default function NotFoundView() {
       <div className="mt-6 flex flex-col gap-5 lg:mt-[1.5vw] lg:flex-row lg:items-center lg:justify-between">
         <p className="max-w-[44ch] text-lg leading-relaxed">
           The link may be old or mistyped. If you were looking for us, call{' '}
-          <a
-            href={phoneHref}
-            className="whitespace-nowrap font-semibold tabular-nums text-white underline underline-offset-4"
-          >
+          <a href={phoneHref} className="inline-link whitespace-nowrap tabular-nums">
             {company.phone}
           </a>
           .

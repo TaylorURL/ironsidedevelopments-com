@@ -8,7 +8,7 @@ export default function HomeownerReviews() {
   const { text, author, job } = reviews.leah;
   return (
     <section className="on-dark mt-20 bg-night-raised lg:mt-32">
-      <div className="grid gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.45fr_1fr] lg:gap-[7vw] lg:px-[4vw] lg:py-32">
+      <div className="grid gap-14 px-gutter py-20 lg:grid-cols-[1.45fr_1fr] lg:gap-[7vw] lg:py-32">
         <h2 className="sr-only">What homeowners say</h2>
         <figure className="flex flex-col justify-between gap-7">
           <blockquote className="font-display text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[min(5.6vw,8rem)] lg:leading-none">

@@ -5,8 +5,8 @@ import JobEstimateLink from './JobEstimateLink';
 export default function IndustrialLayer({ job }) {
   return (
     <section id={job.slug} className="on-dark bg-night-raised lg:grid lg:grid-cols-[60fr_40fr]">
-      <div className="relative z-10 flex flex-col lg:justify-between lg:py-20 lg:pl-[min(6.7vw,max(2rem,calc((100vw-82rem)/2+2rem)))]">
-        <div className="px-5 pb-12 pt-16 sm:px-8 lg:p-0 lg:pr-16">
+      <div className="relative z-10 flex flex-col lg:justify-between lg:py-20 lg:pl-gutter">
+        <div className="px-gutter pb-12 pt-16 lg:p-0 lg:pr-16">
           <h2 className="text-[3.5rem] leading-[0.95] sm:text-7xl lg:text-[8.2vw]">{job.name}</h2>
           <p className="mt-5 max-w-[46ch] text-lg leading-relaxed lg:mt-7">{job.body}</p>
           <JobEstimateLink job="Commercial or industrial" className="mt-3">

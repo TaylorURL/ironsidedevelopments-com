@@ -9,7 +9,7 @@ import ServiceStage from '../../components/services/ServiceStage';
 import SlabStory from '../../components/standards/SlabStory';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
-import { homeProjects, siteProjects } from '../../constants/projects/ProjectConstants';
+import { siteProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
 
@@ -22,7 +22,7 @@ export const metadata = {
 
 const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
-const pad = siteProjects[5];
+const coast = siteProjects.at(-1);
 
 export default function HomeView() {
   useSEO(metadata, jsonLd);
@@ -30,15 +30,14 @@ export default function HomeView() {
   return (
     <div className="bg-night text-night-body">
       <section className="hero on-dark">
-        {/* Phones ask for a smaller cut than they draw: the night photo hides it and it paints sooner. */}
         <Photo
           name="dusk-pour"
           alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-          sizes="(min-width: 640px) 100vw, 82vw"
+          phone="dusk-pour-phone"
           priority
           className="hero-photo"
         />
-        <div className="hero-words px-5 pt-4 sm:px-8 lg:p-0">
+        <div className="hero-words px-gutter pt-4 lg:p-0">
           <h1>
             <OpenBox
               as="span"
@@ -97,10 +96,10 @@ export default function HomeView() {
           {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
         </p>
         <Photo
-          name={pad.photo}
-          alt={pad.alt}
-          sizes="(min-width: 640px) 100vw, 170vw"
-          className="pad-photo"
+          name={coast.photo}
+          alt={coast.alt}
+          sizes="(min-width: 640px) 100vw, 135vw"
+          className="coast-photo"
         />
         <div className="page grid gap-10 pb-20 pt-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:pb-28 lg:pt-10">
           <div className="flex flex-col justify-between gap-6">

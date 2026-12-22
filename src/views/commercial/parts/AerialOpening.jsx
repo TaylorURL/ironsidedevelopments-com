@@ -5,7 +5,7 @@ import Photo from '../../../components/photos/Photo';
 export default function AerialOpening() {
   return (
     <section className="on-dark relative isolate -mt-header pt-header">
-      <div className="px-5 pt-6 sm:px-8 lg:px-[4vw] lg:pt-[1.2vw]">
+      <div className="px-gutter pt-6 lg:pt-[1.2vw]">
         <h1 className="text-[17.4vw] leading-[0.94] sm:text-[13vw] lg:text-[9.8vw] lg:leading-[0.96]">
           Commercial, industrial <br className="hidden lg:block" />
           and civil concrete
@@ -19,9 +19,10 @@ export default function AerialOpening() {
         </div>
       </div>
       <Photo
-        name="terminal-aerial"
+        name="tank-rings"
         alt="A waterfront tank site from the air, with domed storage tanks and open steel tank rings"
-        sizes="(min-width: 1024px) 100vw, 190vw"
+        sizes="(min-width: 1024px) 100vw, 120vw"
+        phone="tank-rings-phone"
         priority
         className="relative -z-10 -mt-6 aspect-[4/5] w-full bg-transparent object-[54%_0] [mask-image:linear-gradient(transparent,#000_16%,#000_84%,transparent)] sm:aspect-[3/2] lg:-mt-[3vw] lg:aspect-video"
       />

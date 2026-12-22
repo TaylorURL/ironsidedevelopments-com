@@ -16,7 +16,7 @@ export default function ContactOffice() {
       <div className="page grid gap-14 py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:py-24">
         <div>
           <h2 className="font-sans text-xl font-semibold">Our office</h2>
-          <address className="mt-4 font-display text-[2.75rem] font-semibold not-italic leading-[1.02] text-white sm:text-6xl lg:text-[min(5.1vw,4.5rem)]">
+          <address className="mt-4 font-display text-[min(2.75rem,10.2vw)] font-semibold not-italic leading-[1.02] text-white sm:text-6xl lg:text-[min(5.1vw,4.5rem)]">
             {road}
             <br />
             {suite}
@@ -40,7 +40,7 @@ export default function ContactOffice() {
             <h2 className="font-sans text-xl font-semibold">Email</h2>
             <a
               href={`mailto:${company.email}`}
-              className="mt-1 inline-flex min-h-control items-center font-display text-[1.7rem] font-semibold text-white decoration-brass decoration-2 underline-offset-[6px] hover:underline sm:text-[2.25rem] lg:text-[min(2.6vw,2.25rem)]"
+              className="mt-1 inline-flex min-h-control items-center font-display text-[min(1.7rem,6.4vw)] font-semibold text-white decoration-brass decoration-2 underline-offset-[6px] hover:underline sm:text-[2.25rem] lg:text-[min(2.6vw,2.25rem)]"
             >
               {company.email}
             </a>

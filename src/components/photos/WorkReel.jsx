@@ -22,7 +22,7 @@ export default function WorkReel() {
             className={`aspect-[4/5] w-full sm:aspect-[3/2] lg:aspect-auto lg:h-full ${frame.crop}`}
           />
           <div
-            className={`px-5 pb-14 pt-6 sm:px-8 lg:absolute lg:bottom-0 lg:max-w-[33rem] lg:bg-night lg:px-12 lg:py-10 ${frame.corner}`}
+            className={`px-gutter pb-14 pt-6 lg:absolute lg:bottom-0 lg:max-w-[33rem] lg:bg-night lg:px-gutter lg:py-10 ${frame.corner}`}
           >
             <h3 className="font-display text-[2.5rem] font-semibold leading-none lg:text-[3.25rem]">
               {frame.title}

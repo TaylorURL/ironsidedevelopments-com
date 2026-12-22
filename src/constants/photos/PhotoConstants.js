@@ -13,18 +13,21 @@ const photos = {
   'turf-joints': { widths: [480, 800, 1200], width: 1360, height: 1080 },
   'tank-terminal': { widths: [480, 800, 1200, 1600], width: 2560, height: 1440 },
   'house-footing': { widths: [480, 640], width: 640, height: 640 },
-  'dock-demolition': { widths: [480, 800, 1200, 1600], width: 2560, height: 2560 },
   'industrial-forms': { widths: [480, 800, 1200, 1396], width: 1396, height: 1396 },
   'drilled-piers': { widths: [480, 800, 933], width: 933, height: 1920 },
   'power-trowel': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2560 },
   'slab-trowel': { widths: [480, 800, 1200], width: 1360, height: 1130 },
   'turf-crossing': { widths: [480, 620], width: 620, height: 552 },
   'stone-joints': { widths: [360, 490], width: 490, height: 190 },
-  'terminal-aerial': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
   'trowel-rider': { widths: [480, 800, 1200], width: 1550, height: 2000 },
   'tank-rings': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
   'crew-backs': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2000 },
   'dusk-slab': { widths: [480, 800, 940], width: 940, height: 1200 },
+  'dusk-pour-phone': { widths: [600, 900], width: 1728, height: 2160 },
+  'river-oaks-phone': { widths: [600, 900], width: 1270, height: 1499 },
+  'tank-rings-phone': { widths: [600, 900], width: 900, height: 1125 },
+  'crew-backs-phone': { widths: [600, 900], width: 1094, height: 1562 },
+  'dusk-slab-phone': { widths: [600, 900], width: 940, height: 680 },
 };
 
 /** The attributes an `img` needs for a named photo. */

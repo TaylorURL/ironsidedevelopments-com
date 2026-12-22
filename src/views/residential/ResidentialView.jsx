@@ -27,8 +27,8 @@ export default function ResidentialView() {
       <EstimateBand
         title="Have a job at home?"
         text="Send the address, a rough size and a photo if you have one. The estimate is free."
-        photo="crew-forms"
-        alt="Two crew members in yellow Ironside shirts setting wooden forms around a rebar grid"
+        photo="form-edge"
+        alt="Rebar tied in a grid inside wooden forms, beside a line of trees"
       />
     </div>
   );
