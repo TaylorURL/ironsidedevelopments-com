@@ -1,13 +1,10 @@
-import { Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import EstimateAsks from '../../../components/page-bands/EstimateAsks';
 import Photo from '../../../components/photos/Photo';
-import { company, phoneHref } from '../../../constants/companies/CompanyConstants';
-import { iconSize } from '../../../constants/icons/IconSizeConstants';
 
 /** The title runs the width of the page, and the site opens up below it from the air. */
 export default function AerialOpening() {
   return (
-    <section className="on-dark relative isolate">
+    <section className="on-dark relative isolate -mt-header pt-header">
       <div className="px-5 pt-6 sm:px-8 lg:px-[4vw] lg:pt-[1.2vw]">
         <h1 className="text-[17.4vw] leading-[0.94] sm:text-[13vw] lg:text-[9.8vw] lg:leading-[0.96]">
           Commercial, industrial <br className="hidden lg:block" />
@@ -18,15 +15,7 @@ export default function AerialOpening() {
             Foundations, slabs, piers and site work for builders, businesses, plants and public
             owners along the Texas Gulf Coast.
           </p>
-          <div className="hidden shrink-0 gap-3 lg:flex">
-            <Link to="/contact#estimate" className="btn btn-vis">
-              Get a Free Estimate
-            </Link>
-            <a href={phoneHref} className="btn btn-line-light tabular-nums">
-              <Phone size={iconSize.text} aria-hidden="true" />
-              {company.phone}
-            </a>
-          </div>
+          <EstimateAsks className="hidden shrink-0 lg:flex" />
         </div>
       </div>
       <Photo
