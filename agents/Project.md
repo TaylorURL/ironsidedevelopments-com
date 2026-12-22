@@ -31,12 +31,13 @@
 ## Estimate requests
 
 - There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
-- `/contact?job=<option>#estimate` opens the form with that job picked. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
+- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
+- The fields keep their own values (`useEstimateForm` reads them from the form), so what is typed before the script loads survives. The button stays disabled until then.
 - To try the form, block `mailto:` and `window.open` in the page first. It writes to a real business.
 
 ## Photos
 
-- Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
+- Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes (`dusk-pour-2160` is enlarged, because the home page draws it across the whole screen), in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
 - A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide (750 where the page loads more photos right below), cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection.
 - Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the files in `public/photos/`, not from the originals, or the names come back.
 - `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.

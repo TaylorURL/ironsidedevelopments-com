@@ -61,13 +61,6 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-7">
-          <a
-            href={phoneHref}
-            className="inline-flex min-h-control items-center gap-2.5 font-semibold tabular-nums xl:text-lg text-white underline-offset-[6px] hover:underline"
-          >
-            <Phone size={iconSize.text} aria-hidden="true" />
-            {company.phone}
-          </a>
           {/* Hidden, never removed: its space keeps the menu from moving under the pointer. */}
           <Link
             to="/contact#estimate"
@@ -75,6 +68,13 @@ export default function Header() {
           >
             Free Estimate
           </Link>
+          <a
+            href={phoneHref}
+            className="inline-flex min-h-control items-center gap-2.5 font-semibold tabular-nums xl:text-lg text-white underline-offset-[6px] hover:underline"
+          >
+            <Phone size={iconSize.text} aria-hidden="true" />
+            {company.phone}
+          </a>
         </div>
 
         <button

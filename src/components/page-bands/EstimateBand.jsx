@@ -23,7 +23,9 @@ export default function EstimateBand({
 }) {
   const [label, rest] = splitTitle(title);
   const labelSize =
-    label.length > 9 ? 'text-[3.75rem] lg:text-[6rem]' : 'text-[5rem] lg:text-[8rem]';
+    label.length > 9
+      ? 'text-[3.75rem] lg:text-[min(6.4vw,6rem)]'
+      : 'text-[5rem] lg:text-[min(8.6vw,8rem)]';
 
   return (
     <section className="on-dark relative overflow-hidden bg-night text-night-body lg:flex lg:min-h-[52rem] lg:items-center">
@@ -40,7 +42,7 @@ export default function EstimateBand({
               as="span"
               label={label}
               labelClass={`block leading-[0.95] ${labelSize}`}
-              bodyClass="px-3 pb-6 text-[2.9rem] leading-[0.95] lg:pb-9 lg:text-[5.5rem]"
+              bodyClass="px-3 pb-6 text-[2.9rem] leading-[0.95] lg:pb-9 lg:text-[min(6vw,5.5rem)]"
             >
               {rest}
             </OpenBox>

@@ -246,6 +246,13 @@
     @apply transition-colors duration-300;
   }
 
+  /* Without scripts it can never turn solid on a scroll, so it starts that way. */
+  @media (scripting: none) {
+    .site-header.is-clear {
+      @apply bg-night;
+    }
+  }
+
   .site-header.is-clear::before {
     opacity: 0.72;
     transition: opacity 300ms;
@@ -342,6 +349,11 @@
   .close-photo {
     @apply aspect-[4/5] w-full bg-transparent;
     mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  /* Keeps the phone number on the shirt whole in a narrow band. */
+  .close-photo[src*='crew-pour'] {
+    object-position: 82% 50%;
   }
 
   @media (min-width: 1024px) {
@@ -645,19 +657,19 @@
     }
 
     .slab-layer.slab-steel {
-      animation-name: slab-steel;
+      animation-name: slab-steel, slab-steel-wait;
     }
 
     .slab-layer.slab-mix {
-      animation-name: slab-mix, slab-wait;
+      animation-name: slab-mix, slab-mix-wait;
     }
 
     .slab-layer.slab-finish {
-      animation-name: slab-finish, slab-wait;
+      animation-name: slab-finish, slab-mix-wait;
     }
 
     .slab-layer.slab-level {
-      animation-name: slab-level, slab-wait;
+      animation-name: slab-level, slab-mix-wait;
     }
 
     .slab-layer.slab-forms-shadow {
@@ -781,13 +793,24 @@
   }
 }
 
-/* Wet concrete over bare ground would tell the end first. */
-@keyframes slab-wait {
+/* Each layer stays out of sight until the one under it is down, so the drawing never tells the end first. */
+@keyframes slab-steel-wait {
   0%,
-  24% {
+  15% {
     opacity: 0;
   }
-  30%,
+  22%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-mix-wait {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  35%,
   100% {
     opacity: 1;
   }

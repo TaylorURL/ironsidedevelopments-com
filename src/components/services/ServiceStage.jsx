@@ -12,7 +12,7 @@ export default function ServiceStage() {
   return (
     <section className="on-dark relative lg:flex lg:min-h-[min(100svh,64rem)] lg:items-center">
       <div className="page py-16 lg:py-20">
-        <h2 className="h-section relative z-10 max-w-[16ch] lg:max-w-none lg:text-[4rem]">
+        <h2 className="h-section relative z-10 max-w-[16ch] lg:max-w-none lg:text-[min(4.5vw,4rem)]">
           From a backyard patio <br className="hidden lg:block" />
           to a plant foundation
         </h2>
