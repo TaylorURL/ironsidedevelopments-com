@@ -433,21 +433,21 @@
     }
   }
 
-  /* The credit line keeps the page's own margin, and enough ink to read on concrete. */
-  .slab-panel [data-taylorurl-bar] {
+  /* The credit line keeps the page's own margin, and enough contrast to read. */
+  footer [data-taylorurl-bar] {
     padding-inline: var(--gutter);
-    color: var(--ink);
+    color: #ffffff;
     font-size: 0.8125rem;
     letter-spacing: 0;
   }
 
-  .slab-panel [data-taylorurl-bar] a {
+  footer [data-taylorurl-bar] a {
     @apply inline-flex min-h-[2.5rem] items-center;
     gap: 0.3em;
     opacity: 0.8;
   }
 
-  .slab-panel [data-taylorurl-bar] [data-tu-right] {
+  footer [data-taylorurl-bar] [data-tu-right] {
     opacity: 0.9;
   }
 
