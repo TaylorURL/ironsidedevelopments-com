@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/libre-franklin-latin-variable.woff2') format('woff2');
+}
+
+/* One fixed cut of the variable face, narrowed to sit beside the tall serif of the logo. */
+@font-face {
+  font-family: 'Roboto Serif Condensed';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/fonts/roboto-serif-condensed-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Libre Franklin Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 104%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Cured concrete, the brass line of the logo, and the high-visibility yellow of the crew's shirts. */
+  --paper: #ffffff;
+  --slab: #dfe1de;
+  --slab-soft: #f1f2f0;
+  --ink: #1c1d1b;
+  --ink-body: #353733;
+  --ink-muted: #565953;
+  --night: #1c1d1b;
+  --night-body: #c9ccc6;
+  --night-line: rgba(255, 255, 255, 0.18);
+  --line: #cbcec8;
+  --line-field: #7f837b;
+  --brass: #a29269;
+  /* The logo's brass fails as text on white; this step passes on white and on slab. */
+  --brass-deep: #655735;
+  --vis: #d8f21c;
+  --vis-hover: #e6fb55;
+  --danger: #a91b1b;
+  --danger-surface: #fdf1f1;
+
+  --header-height: 4.5rem;
+  --control-height: 2.75rem;
+  /* Space kept under the page for the phone action rail; zero where the rail is hidden. */
+  --rail-height: 4rem;
+  --focus: #1c1d1b;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 5.5rem;
+    --rail-height: 0rem;
+  }
+}
+
+.on-dark {
+  --focus: var(--vis);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Clipped, not hidden: hidden on a scroll container breaks the sticky header. */
+    overflow-x: clip;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink-body antialiased;
+    overflow-wrap: break-word;
+  }
+
+  :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
+  h1,
+  h2 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  h3 {
+    @apply font-sans font-bold text-ink;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  .on-dark :is(h1, h2, h3) {
+    color: #ffffff;
+  }
+
+  ::selection {
+    background: var(--vis);
+    color: var(--ink);
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8;
+  }
+
+  .band {
+    @apply py-16 lg:py-24;
+  }
+
+  .h-page {
+    @apply text-[2.625rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem];
+  }
+
+  .h-section {
+    @apply text-[2.125rem] leading-[1.06] sm:text-[2.75rem];
+  }
+
+  .lead {
+    @apply max-w-prose text-lg leading-relaxed;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-sm border-2 border-transparent px-6 text-center text-base font-semibold leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98];
+  }
+
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-[#3a3c37];
+  }
+
+  .btn-vis {
+    @apply bg-vis text-ink hover:bg-vis-hover;
+  }
+
+  .btn-line {
+    @apply border-ink text-ink hover:bg-ink hover:text-white;
+  }
+
+  .btn-line-light {
+    @apply border-white/60 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-control items-center gap-2 font-semibold underline decoration-brass decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-current;
+  }
+
+  /* The box around the logo's second line, open at the top where the label sits. */
+  .bracket {
+    @apply relative border-2 border-t-0 border-brass;
+  }
+
+  .bracket-top {
+    @apply flex items-center gap-4;
+    /* Centers the label's rules on the box's missing top edge. */
+    transform: translateY(-50%);
+  }
+
+  .bracket-top::before,
+  .bracket-top::after {
+    content: '';
+    @apply h-0.5 flex-1 bg-brass;
+  }
+
+  .field {
+    @apply min-h-[3rem] w-full rounded-sm border border-line-field bg-paper px-4 py-2.5 text-ink transition-colors duration-150 hover:border-ink;
+    /* iOS zooms the page into any field set smaller than 16px. */
+    font-size: max(1rem, 16px);
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  /* The safe-area padding clears the phone home indicator. */
+  .action-rail {
+    @apply fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper lg:hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .action-rail .btn {
+    @apply min-h-[3rem] px-3;
+  }
+}

@@ -1,0 +1,28 @@
+// Width and height are the original's, so an img reserves the right box whatever cut loads.
+// A new photo needs cutting to webp at these widths plus a line here.
+const photos = {
+  'crew-pour': { widths: [480, 800, 1200, 1600], width: 2560, height: 2560 },
+  'river-oaks-driveway': { widths: [480, 800, 1200, 1600], width: 2560, height: 1919 },
+  'bayou-vista-patio': { widths: [480, 640], width: 640, height: 480 },
+  'rebar-grid': { widths: [480, 800, 1200, 1600], width: 2560, height: 1162 },
+  'dusk-pour': { widths: [480, 800, 1200, 1440], width: 1440, height: 1440 },
+  'tank-terminal': { widths: [480, 800, 1200, 1600], width: 2560, height: 1440 },
+  'house-footing': { widths: [480, 640], width: 640, height: 640 },
+  'dock-demolition': { widths: [480, 800, 1200, 1600], width: 2560, height: 2560 },
+  'industrial-forms': { widths: [480, 800, 1200, 1396], width: 1396, height: 1396 },
+  'drilled-piers': { widths: [480, 800, 933], width: 933, height: 1920 },
+  'power-trowel': { widths: [480, 800, 1200, 1600], width: 2560, height: 2560 },
+};
+
+/** The attributes an `img` needs for a named photo. */
+export function photo(name) {
+  const entry = photos[name];
+  if (!entry) throw new Error(`No photo named ${name}`);
+  const { widths, width, height } = entry;
+  return {
+    src: `/photos/${name}-${widths[1]}.webp`,
+    srcSet: widths.map((w) => `/photos/${name}-${w}.webp ${w}w`).join(', '),
+    width,
+    height,
+  };
+}
