@@ -81,16 +81,17 @@ const jobs = [...homeProjects, ...siteProjects];
 
 // Smallest to largest: `wide` and `phone` are the drawn width as a share of the window. The 640 px
 // originals come first because they go soft any larger. The crew photo closes the page instead.
+// `job` is the matching choice in the estimate form's job list, word for word.
 export const exhibition = [
-  { photo: 'bayou-vista-patio', wide: 26, phone: 64 },
-  { photo: 'house-footing', wide: 30, phone: 40 },
-  { photo: 'drilled-piers', wide: 32, phone: 46 },
-  { photo: 'industrial-forms', wide: 40, phone: 72 },
-  { photo: 'tear-out', wide: 46, phone: 78 },
-  { photo: 'power-trowel', wide: 58, phone: 84 },
-  { photo: 'dusk-pour', wide: 66, phone: 88 },
-  { photo: 'tank-terminal', wide: 72, phone: 92 },
-  { photo: 'river-oaks-driveway', wide: 82, phone: 96 },
-  { photo: 'rebar-grid', wide: 92, phone: 100 },
-  { photo: 'tank-rings', wide: 100, phone: 100 },
+  { photo: 'bayou-vista-patio', wide: 26, phone: 64, job: 'Patio' },
+  { photo: 'house-footing', wide: 30, phone: 40, job: 'Foundation or house pad' },
+  { photo: 'drilled-piers', wide: 32, phone: 46, job: 'Commercial or industrial' },
+  { photo: 'industrial-forms', wide: 40, phone: 72, job: 'Commercial or industrial' },
+  { photo: 'tear-out', wide: 46, phone: 78, job: 'Repair or replacement' },
+  { photo: 'power-trowel', wide: 58, phone: 84, job: 'Commercial or industrial' },
+  { photo: 'dusk-pour', wide: 66, phone: 88, job: 'Commercial or industrial' },
+  { photo: 'tank-terminal', wide: 72, phone: 92, job: 'Commercial or industrial' },
+  { photo: 'river-oaks-driveway', wide: 82, phone: 96, job: 'Driveway' },
+  { photo: 'rebar-grid', wide: 92, phone: 100, job: 'Commercial or industrial' },
+  { photo: 'tank-rings', wide: 100, phone: 100, job: 'Commercial or industrial' },
 ].map((place) => ({ ...jobs.find((job) => job.photo === place.photo), ...place }));

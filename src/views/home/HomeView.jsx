@@ -63,7 +63,7 @@ export default function HomeView() {
       <WorkReel />
 
       <section className="on-dark">
-        <div className="page py-20 lg:py-32">
+        <div className="page py-20 lg:py-28">
           <OpenBox
             label={company.rating.value}
             labelClass="block px-2 font-display text-[8rem] font-semibold leading-[0.8] text-white lg:text-[15rem]"
@@ -101,14 +101,17 @@ export default function HomeView() {
           sizes="(min-width: 640px) 100vw, 135vw"
           className="coast-photo"
         />
-        <div className="page grid gap-10 pb-20 pt-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:pb-28 lg:pt-10">
+      </section>
+
+      <section className="concrete text-ink-body">
+        <div className="page grid gap-10 py-16 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:py-24">
           <div className="flex flex-col justify-between gap-6">
             <h2 className="h-section">Before you call</h2>
             <p className="text-lg leading-relaxed">
               Ask us anything about your job
               <a
                 href={phoneHref}
-                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-white underline decoration-brass decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
+                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-ink underline decoration-ink-line decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
               >
                 {company.phone}
               </a>

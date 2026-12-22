@@ -8,42 +8,40 @@ const expected = [
   'If we do the work, one of our senior people oversees it from start to finish.',
 ];
 
-/** Where the office is, the email address, and what follows a request. */
+/** Where the office is, the email address, and what follows a request, in one row on a wide screen. */
 export default function ContactOffice() {
   return (
-    <section className="on-dark bg-night-raised">
-      <div className="page grid gap-14 py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:py-24">
+    <section className="on-dark relative bg-night-raised">
+      <div className="page grid gap-12 py-14 lg:grid-cols-[1.25fr_1.25fr_1fr] lg:gap-[4vw] lg:py-20">
         <div>
-          <h2 className="font-sans text-xl font-semibold">Our office</h2>
-          <address className="mt-4 font-display text-[min(2.75rem,10.2vw)] font-semibold not-italic leading-[1.02] text-white sm:text-6xl lg:text-[min(5.1vw,4.5rem)]">
+          <h2 className="font-sans text-lg font-semibold">Our office</h2>
+          <address className="mt-3 font-display text-[min(2.5rem,9.6vw)] font-semibold not-italic leading-[1.05] text-white lg:text-[min(2.9vw,2.75rem)]">
             {road}
             <br />
             {suite}
             <br />
             {city}, {state} {zip}
           </address>
-          <a href={mapHref} className="text-link mt-5 text-lg text-white">
+          <a href={mapHref} className="text-link mt-3 text-white">
             Get directions
           </a>
         </div>
-        <div className="flex flex-col justify-between gap-12">
-          <div>
-            <h2 className="font-sans text-xl font-semibold">What to expect</h2>
-            <ol className="mt-4 flex flex-col gap-4 text-xl leading-snug text-white">
-              {expected.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h2 className="font-sans text-xl font-semibold">Email</h2>
-            <a
-              href={`mailto:${company.email}`}
-              className="mt-1 inline-flex min-h-control items-center font-display text-[min(1.7rem,6.4vw)] font-semibold text-white decoration-brass decoration-2 underline-offset-[6px] hover:underline sm:text-[2.25rem] lg:text-[min(2.6vw,2.25rem)]"
-            >
-              {company.email}
-            </a>
-          </div>
+        <div>
+          <h2 className="font-sans text-lg font-semibold">Email</h2>
+          <a
+            href={`mailto:${company.email}`}
+            className="mt-1 inline-flex min-h-control items-center font-display text-[min(1.9rem,6.2vw)] font-semibold text-white underline decoration-brass decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-white lg:text-[min(2.3vw,2.25rem)]"
+          >
+            {company.email}
+          </a>
+        </div>
+        <div>
+          <h2 className="font-sans text-lg font-semibold">What to expect</h2>
+          <ul className="mt-3 flex flex-col gap-3 text-lg leading-snug">
+            {expected.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

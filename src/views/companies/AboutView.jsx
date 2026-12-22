@@ -42,9 +42,9 @@ export default function AboutView() {
         </div>
       </section>
 
-      <section className="on-dark page pb-20 pt-16 lg:pb-32 lg:pt-28">
+      <section className="on-dark page pb-16 pt-16 lg:pb-24 lg:pt-24">
         <p>
-          <span className="block whitespace-nowrap font-display text-[16.6vw] font-semibold leading-[0.85] text-white lg:text-[min(15.6vw,14rem)]">
+          <span className="block whitespace-nowrap font-display text-[15.6vw] font-semibold leading-[0.85] text-white lg:text-[min(15.6vw,14rem)]">
             Over {YEARS_OF_EXPERIENCE} years
           </span>{' '}
           <span className="mt-6 block max-w-[38rem] text-xl leading-relaxed lg:mt-12 lg:text-2xl lg:leading-relaxed">
@@ -55,7 +55,7 @@ export default function AboutView() {
       </section>
 
       <section className="on-dark bg-night-raised">
-        <div className="page py-20 lg:py-32">
+        <div className="page py-20 lg:py-28">
           <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
             <h2 className="font-sans text-xl font-semibold">What customers say</h2>
             <p>
@@ -82,20 +82,20 @@ export default function AboutView() {
             alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
             className="aspect-[4/3] w-full object-[50%_62%] sm:aspect-[2/1] lg:aspect-[2.2/1]"
           />
-          <h2 className="h-section absolute bottom-0 right-0 bg-night pb-1 pl-8 pr-gutter pt-6 lg:pl-12 lg:pt-10">
+          <h2 className="h-section absolute bottom-0 left-0 bg-night pb-5 pl-gutter pr-8 pt-6 lg:pb-9 lg:pr-12 lg:pt-10">
             How we build
           </h2>
         </div>
-        <dl className="page pb-20 pt-8 lg:pb-32 lg:pt-12">
+        <dl className="slab-joints text-ink-body md:grid-cols-2">
           {standards.map((standard) => (
             <div
               key={standard.title}
-              className="grid gap-4 border-b border-night-line py-10 last:border-0 last:pb-0 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-16 lg:py-14"
+              className="concrete slab-panel flex flex-col justify-between gap-6 px-gutter py-10 lg:min-h-[21rem] lg:gap-10 lg:py-14"
             >
-              <dt className="text-balance font-display text-[3rem] font-semibold leading-[0.95] text-white sm:text-[4.5rem] lg:text-[5.75rem] lg:leading-none">
-                {standard.title}
+              <dt className="max-w-[16ch] text-balance font-display text-[2.75rem] font-semibold leading-none text-ink sm:text-[3.25rem] lg:text-[min(5vw,5.25rem)]">
+                {standard.title.replaceAll('-', '\u2011')}
               </dt>
-              <dd className="text-lg leading-relaxed">{standard.body}</dd>
+              <dd className="max-w-[44ch] text-lg leading-relaxed">{standard.body}</dd>
             </div>
           ))}
         </dl>
@@ -103,7 +103,7 @@ export default function AboutView() {
 
       <section className="on-dark relative overflow-hidden bg-[linear-gradient(var(--night-sky)_70%,var(--night))]">
         <div className="page flex flex-col pb-16 lg:block lg:py-24">
-          <div className="relative z-10 -mx-5 bg-night px-gutter pb-10 pt-4 sm:-mx-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
+          <div className="relative z-10 -mx-5 bg-night px-gutter pb-10 pt-14 sm:-mx-8 lg:absolute lg:mx-0 lg:max-w-[24rem] lg:bg-transparent lg:p-0">
             <h2 className="h-section">Where we work</h2>
             <p className="mt-6 text-lg leading-relaxed">
               {company.counties.length} counties around Houston and down the coast. Our office is

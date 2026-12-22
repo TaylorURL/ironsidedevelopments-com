@@ -12,7 +12,7 @@ export default {
       colors: {
         paper: token('paper'),
         slab: token('slab'),
-        ink: { DEFAULT: token('ink'), hover: token('ink-hover'), body: token('ink-body'), muted: token('ink-muted') },
+        ink: { DEFAULT: token('ink'), hover: token('ink-hover'), body: token('ink-body'), muted: token('ink-muted'), line: token('ink-line') },
         night: { DEFAULT: token('night'), raised: token('night-raised'), sky: token('night-sky'), body: token('night-body'), line: token('night-line') },
         brass: token('brass'),
         vis: { DEFAULT: token('vis'), hover: token('vis-hover') },

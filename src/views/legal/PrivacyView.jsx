@@ -37,23 +37,22 @@ export default function PrivacyView() {
 
   return (
     <article className="on-dark bg-night text-night-body">
-      <div className="page py-14 lg:py-24">
-        <h1 className="text-[5rem] leading-[0.9] sm:text-[8rem] lg:text-[11rem]">Privacy</h1>
-        <div className="mt-12 lg:mt-20">
+      <div className="page py-14 lg:grid lg:grid-cols-[1fr_1.7fr] lg:items-start lg:gap-16 lg:py-20">
+        <h1 className="text-[5rem] leading-[0.9] sm:text-[8rem] lg:sticky lg:top-[calc(var(--header-height)+3rem)] lg:text-[min(9.5vw,10rem)]">
+          Privacy
+        </h1>
+        <div className="mt-12 lg:mt-0">
           {sections.map((section) => (
-            <section
-              key={section.title}
-              className="grid gap-x-16 gap-y-3 border-t border-night-line py-9 lg:grid-cols-[1fr_1.5fr] lg:py-12"
-            >
+            <section key={section.title} className="border-t border-night-line py-9 lg:py-10">
               <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">{section.title}</h2>
-              <p className="max-w-[58ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+              <p className="mt-3 max-w-[58ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
                 {section.body}
               </p>
             </section>
           ))}
-          <section className="grid gap-x-16 gap-y-3 border-t border-night-line pt-9 lg:grid-cols-[1fr_1.5fr] lg:pt-12">
+          <section className="border-t border-night-line pt-9 lg:pt-10">
             <h2 className="text-[2rem] leading-[1.05] lg:text-[2.75rem]">Questions</h2>
-            <p className="text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+            <p className="mt-3 text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
               Send them to{' '}
               <a href={`mailto:${company.email}`} className="inline-link">
                 {company.email}

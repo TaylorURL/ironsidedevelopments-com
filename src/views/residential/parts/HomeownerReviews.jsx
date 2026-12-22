@@ -7,8 +7,8 @@ const others = ['michelle', 'paul', 'brian', 'kelly'];
 export default function HomeownerReviews() {
   const { text, author, job } = reviews.leah;
   return (
-    <section className="on-dark mt-20 bg-night-raised lg:mt-32">
-      <div className="grid gap-14 px-gutter py-20 lg:grid-cols-[1.45fr_1fr] lg:gap-[7vw] lg:py-32">
+    <section className="on-dark bg-night-raised">
+      <div className="grid gap-14 px-gutter py-20 lg:grid-cols-[1.45fr_1fr] lg:gap-[7vw] lg:py-28">
         <h2 className="sr-only">What customers say</h2>
         <figure className="flex flex-col justify-between gap-7">
           <blockquote className="font-display text-[2.6rem] font-semibold leading-[1.02] text-white sm:text-6xl lg:text-[min(5.6vw,8rem)] lg:leading-none">
