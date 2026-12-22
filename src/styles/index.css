@@ -159,6 +159,13 @@
     @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-sm border-2 border-transparent px-6 text-center text-base font-semibold leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98];
   }
 
+  /* Without scripts a waiting button never wakes, so it must not look ready. */
+  @media (scripting: none) {
+    .btn:disabled {
+      @apply cursor-not-allowed border-night-line bg-transparent text-night-body;
+    }
+  }
+
   .btn-ink {
     @apply bg-ink text-white hover:bg-ink-hover;
   }

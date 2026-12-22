@@ -1,17 +1,24 @@
+import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { useEstimateForm } from '../../hooks/forms/useEstimateForm';
 import FormField from './FormField';
 import JobChoices from './JobChoices';
 import SentRequest from './SentRequest';
 
 export default function EstimateForm() {
-  const { values, errors, sent, ready, change, submit } = useEstimateForm();
-  const field = (id) => ({ id, value: values[id], error: errors[id], onChange: change });
+  const { form, errors, sent, ready, change, submit } = useEstimateForm();
+  const field = (id) => ({ id, error: errors[id] });
 
   return (
     <div>
-      <form noValidate onSubmit={submit} className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
+      <form
+        ref={form}
+        noValidate
+        onChange={change}
+        onSubmit={submit}
+        className="grid gap-x-5 gap-y-6 sm:grid-cols-2"
+      >
         <div className="sm:col-span-2">
-          <JobChoices value={values.job} onChange={change} />
+          <JobChoices error={errors.job} />
         </div>
         <div className="sm:col-span-2">
           <FormField label="Name" autoComplete="name" required {...field('name')} />
@@ -43,9 +50,22 @@ export default function EstimateForm() {
           >
             Email My Request
           </button>
-          <p className="max-w-[36ch]">
+          <p className="max-w-[36ch] [@media(scripting:none)]:hidden">
             This opens your email app with the message written. Press send there.
           </p>
+          <noscript>
+            <p className="max-w-[40ch]">
+              This form needs JavaScript. Call{' '}
+              <a href={phoneHref} className="inline-link whitespace-nowrap tabular-nums">
+                {company.phone}
+              </a>{' '}
+              or email{' '}
+              <a href={`mailto:${company.email}`} className="inline-link">
+                {company.email}
+              </a>
+              .
+            </p>
+          </noscript>
         </div>
       </form>
       {sent && <SentRequest key={sent.body} text={sent.body} />}

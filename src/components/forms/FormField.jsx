@@ -1,3 +1,5 @@
+import FieldError from './FieldError';
+
 /** A labeled control on a dark ground, with its hint and error wired up for screen readers. */
 export default function FormField({ id, label, as = 'input', hint, error, ...rest }) {
   const Control = as;
@@ -21,11 +23,7 @@ export default function FormField({ id, label, as = 'input', hint, error, ...res
         className="mt-2 block min-h-[3.5rem] w-full rounded-t-sm border-b-[3px] border-white/60 bg-night-raised px-4 py-3 text-[max(1.125rem,16px)] text-white transition-colors duration-150 [color-scheme:dark] hover:border-white focus:border-white aria-[invalid=true]:border-danger"
         {...rest}
       />
-      {error && (
-        <p id={`${id}-error`} className="bg-danger px-4 py-2.5 font-semibold text-white">
-          {error}
-        </p>
-      )}
+      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
     </div>
   );
 }
