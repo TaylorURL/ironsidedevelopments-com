@@ -7,7 +7,7 @@ import Photo from '../photos/Photo';
 
 /** The six lines of work. On a wide screen, pointing at one brings its photo up beside the list. */
 export default function ServiceStage() {
-  const [shown, setShown] = useState(services[0].slug);
+  const [shown, setShown] = useState(null);
 
   return (
     <section className="on-dark relative lg:flex lg:min-h-[min(100svh,64rem)] lg:items-center">
@@ -16,9 +16,11 @@ export default function ServiceStage() {
           From a backyard patio <br className="hidden lg:block" />
           to a plant foundation
         </h2>
-        <ul className="mt-10 sm:grid sm:grid-cols-2 sm:gap-x-8 lg:mt-9 lg:block lg:w-[45%]">
+        <ul
+          className={`mt-10 sm:grid sm:grid-cols-2 sm:gap-x-8 lg:mt-9 lg:block lg:w-[45%] ${shown ? 'stage-live' : ''}`}
+        >
           {services.map((service) => {
-            const on = service.slug === shown;
+            const on = service.slug === (shown ?? services[0].slug);
             const show = () => setShown(service.slug);
             return (
               <li key={service.slug} className={on ? 'is-on' : ''}>
