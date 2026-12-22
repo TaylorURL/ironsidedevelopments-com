@@ -1,5 +1,5 @@
 // Width and height are the original's, so an img reserves the right box whatever cut loads.
-// A new photo needs cutting to webp at these widths plus a line here.
+// A new photo needs cutting to webp at these widths plus a line here. `type` marks one cut to avif.
 const photos = {
   'crew-forms': { widths: [480, 800], width: 1175, height: 1490 },
   'crew-shirt': { widths: [480, 800, 1200], width: 1410, height: 1760 },
@@ -23,9 +23,9 @@ const photos = {
   'tank-rings': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
   'crew-backs': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2000 },
   'dusk-slab': { widths: [480, 800, 940], width: 940, height: 1200 },
-  'dusk-pour-phone': { widths: [600, 750], width: 1728, height: 2160 },
-  'river-oaks-phone': { widths: [600, 900], width: 1270, height: 1499 },
-  'tank-rings-phone': { widths: [600, 900], width: 900, height: 1125 },
+  'dusk-pour-phone': { widths: [600, 750], width: 1728, height: 2160, type: 'avif' },
+  'river-oaks-phone': { widths: [600, 900], width: 1270, height: 1499, type: 'avif' },
+  'tank-rings-phone': { widths: [600, 900], width: 900, height: 1125, type: 'avif' },
   'crew-backs-phone': { widths: [600, 900], width: 1094, height: 1562 },
   'dusk-slab-phone': { widths: [600, 900], width: 940, height: 680 },
 };
@@ -34,10 +34,10 @@ const photos = {
 export function photo(name) {
   const entry = photos[name];
   if (!entry) throw new Error(`No photo named ${name}`);
-  const { widths, width, height } = entry;
+  const { widths, width, height, type = 'webp' } = entry;
   return {
-    src: `/photos/${name}-${widths[1]}.webp`,
-    srcSet: widths.map((w) => `/photos/${name}-${w}.webp ${w}w`).join(', '),
+    src: `/photos/${name}-${widths[1]}.${type}`,
+    srcSet: widths.map((w) => `/photos/${name}-${w}.${type} ${w}w`).join(', '),
     width,
     height,
   };
