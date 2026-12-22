@@ -21,7 +21,7 @@ const jsonLd = [breadcrumbSchema('Our Work', metadata.path)];
 const crew = homeProjects[1];
 
 const socialLink =
-  'text-white underline decoration-brass decoration-2 underline-offset-[0.14em] transition-colors duration-150 hover:decoration-white';
+  'underline decoration-ink/40 decoration-2 underline-offset-[0.14em] transition-colors duration-150 hover:decoration-ink';
 
 export default function ProjectsView() {
   useSEO(metadata, jsonLd);
@@ -65,7 +65,7 @@ export default function ProjectsView() {
           />
         </div>
 
-        <div className="pt-16 md:flex md:justify-between md:px-gutter md:pt-[9vw]">
+        <div className="pt-16 md:flex md:justify-between md:px-gutter md:pt-[7.5vw]">
           <HungPhoto
             {...hang(3)}
             className="flex flex-col items-end md:mt-[6vw] md:block md:w-[--wide]"
@@ -84,14 +84,14 @@ export default function ProjectsView() {
           {...hang(5)}
           shape="aspect-square md:aspect-[5/4] object-[50%_66%]"
           notch="left-0"
-          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[4vw] md:pt-[9.5vw]"
+          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[4vw] md:pt-[7.5vw]"
           captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-gutter md:pr-0"
         />
 
         <HungPhoto
           {...hang(6)}
           shape="aspect-[6/5] md:aspect-[3/2] object-[50%_36%]"
-          className="pt-16 md:flex md:flex-col md:items-center md:pt-[9.5vw]"
+          className="pt-16 md:flex md:flex-col md:items-center md:pt-[7.5vw]"
           captionClass="mt-4 px-5 md:mt-[2vw] md:flex md:w-[--wide] md:items-end md:justify-between md:gap-8 md:px-0"
         />
 
@@ -99,7 +99,7 @@ export default function ProjectsView() {
           {...hang(7)}
           shape="aspect-[16/10] md:aspect-[16/9]"
           notch="left-0"
-          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[2.5vw] md:pt-[9.5vw]"
+          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[2.5vw] md:pt-[7.5vw]"
           captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-gutter md:pr-0"
         />
 
@@ -107,7 +107,7 @@ export default function ProjectsView() {
           {...hang(8)}
           shape="aspect-[4/3]"
           notch="left-0"
-          className="relative pt-16 md:pt-[9.5vw]"
+          className="relative pt-16 md:pt-[7.5vw]"
           captionClass="mt-4 px-5 md:absolute md:bottom-0 md:right-0 md:mt-0 md:w-[36vw] md:bg-night md:py-[2.5vw] md:pl-[3vw] md:pr-gutter"
         />
 
@@ -115,7 +115,7 @@ export default function ProjectsView() {
           {...hang(9)}
           shape="aspect-[3/2] md:aspect-[2560/1162]"
           zoom={1.5}
-          className="pt-16 md:px-gutter md:pt-[9.5vw]"
+          className="pt-16 md:px-gutter md:pt-[7.5vw]"
           captionClass="mt-4 px-5 md:mt-[2vw] md:flex md:items-end md:justify-between md:gap-8 md:px-0"
         />
 
@@ -124,11 +124,11 @@ export default function ProjectsView() {
           photoRef={finale}
           shape="aspect-[4/5] md:aspect-video object-[56%_50%]"
           zoom={2.25}
-          className="flex flex-col-reverse pt-16 md:pt-[9.5vw]"
+          className="flex flex-col-reverse pt-16 md:pt-[7.5vw]"
           captionClass="mb-6 px-gutter md:mb-[2.5vw] [&>p]:max-w-none"
         />
 
-        <p className="px-gutter py-20 font-display text-[2.75rem] font-semibold leading-[1.05] text-white md:py-[9vw] md:text-[6.6vw] [text-wrap:balance]">
+        <p className="concrete px-gutter py-16 font-display text-[2.75rem] font-semibold leading-[1.05] text-ink md:py-[6.5vw] md:text-[6.6vw] [text-wrap:balance]">
           Newer jobs go up on{' '}
           <a href={company.social.facebook} className={socialLink}>
             Facebook

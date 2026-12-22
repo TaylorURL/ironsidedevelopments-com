@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { iconSize } from '../../../constants/icons/IconSizeConstants';
 import { photo } from '../../../constants/photos/PhotoConstants';
 
@@ -58,9 +59,18 @@ export default function PhotoViewer({ projects, index, onMove, onClose }) {
             />
           </div>
           <div className="flex flex-col gap-5 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 md:flex-row md:items-end md:justify-between md:px-8 md:py-7">
-            <div aria-live="polite">
-              <h2 className="text-[2rem] leading-none md:text-[2.75rem]">{project.title}</h2>
-              <p className="mt-2">{project.body}</p>
+            <div>
+              <div aria-live="polite">
+                <h2 className="text-[2rem] leading-none md:text-[2.75rem]">{project.title}</h2>
+                <p className="mt-2">{project.body}</p>
+              </div>
+              <Link
+                to={`/contact?job=${encodeURIComponent(project.job)}#estimate`}
+                className="text-link mt-1 text-white"
+              >
+                Get an estimate for a job like this
+                <ArrowRight size={iconSize.text} aria-hidden="true" />
+              </Link>
             </div>
             <div className="flex shrink-0 items-center gap-3">
               <button

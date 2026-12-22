@@ -17,6 +17,7 @@
 
 - Dark pages (`bg-night`), one display serif for headings and quotes (`font-display`), brass for lines, the yellow-green of the crew's shirts (`btn-vis`) for the estimate button only.
 - Colors are custom properties in `src/styles/index.css`, named in `tailwind.config.js`. Put `on-dark` on a dark section, so headings turn white and focus rings show.
+- Break up the dark with finished concrete: `.concrete` on a light section or panel, inside `.slab-joints` with `.slab-panel` where panels meet. Text on it is `ink`, never `night-body`, and links there underline in ink.
 - `px-gutter` (or `.page`) is the side margin of every section and of the header. Never set another one.
 - `OpenBox` is the logo's box around a title. `drawn` draws its lines on load, for the box at the top of a page.
 - `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
@@ -31,7 +32,7 @@
 ## Estimate requests
 
 - There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
-- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
+- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The photo viewer builds the same link from `job` in `ProjectConstants.js`. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
 - The fields keep their own values (`useEstimateForm` reads them from the form), so what is typed before the script loads survives. The button stays disabled until then.
 - To try the form, block `mailto:` and `window.open` in the page first. It writes to a real business.
 
@@ -46,6 +47,11 @@
 
 - `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
 - Every layer shares one canvas, so they line up when stacked. The scroll effect is CSS alone, at the end of `src/styles/index.css`; without it the slab stands finished beside all the words.
+
+## Concrete and the footer stamp
+
+- `scripts/press-stamp.py` draws `public/concrete/`: the repeating grain and the logo pressed into the footer's slab. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the files by hand.
+- Its `SLAB` color must match `--slab` in `src/styles/index.css`, or the stamp stops matching the panels around it.
 
 ## Indexing and the preview note
 

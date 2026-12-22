@@ -5,7 +5,7 @@ import { standards } from '../../../constants/companies/CompanyConstants';
 export default function BondFacts() {
   return (
     <section className="on-dark">
-      <div className="page grid gap-12 pb-20 pt-8 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:pb-32 lg:pt-10">
+      <div className="page grid gap-12 pb-20 pt-8 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:pb-28 lg:pt-10">
         <h2 className="self-center">
           <OpenBox
             as="span"

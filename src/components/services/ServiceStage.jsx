@@ -45,7 +45,7 @@ export default function ServiceStage() {
                   <div className="relative -mt-7 block px-5 sm:px-0 lg:mt-0">
                     <h3
                       className={`flex items-center gap-4 font-display text-[2rem] font-semibold leading-[1.05] transition-opacity duration-300 lg:text-[2.125rem] ${
-                        on ? '' : 'lg:opacity-60'
+                        on ? '' : 'lg:opacity-75'
                       }`}
                     >
                       {service.name}

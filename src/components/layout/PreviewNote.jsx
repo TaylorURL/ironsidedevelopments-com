@@ -7,7 +7,7 @@ export default function PreviewNote() {
   return (
     <aside
       aria-label="Website preview"
-      className="on-dark bg-night px-5 py-2 text-center text-sm text-night-body"
+      className="on-dark bg-night px-5 py-2 text-balance text-center text-[0.8125rem] leading-snug text-night-body sm:text-sm"
     >
       Website preview designed by{' '}
       <a

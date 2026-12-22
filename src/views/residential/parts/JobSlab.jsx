@@ -72,7 +72,7 @@ function JobPanel({ job }) {
   return (
     <li
       id={job.slug}
-      className={`group relative flex bg-slab text-ink-body transition-colors duration-300 hover:bg-paper ${place} ${layout}`}
+      className={`group concrete relative flex text-ink-body transition-colors duration-300 hover:[background-color:var(--paper)] ${place} ${layout}`}
     >
       {photo && <Photo {...photo} className={`shrink-0 ${photo.className}`} />}
       <div
