@@ -10,13 +10,13 @@
   src: url('/fonts/libre-franklin-latin-variable.woff2') format('woff2');
 }
 
-/* One fixed cut of the variable face, narrowed to sit beside the tall serif of the logo. */
+/* One fixed cut of the variable face, at its narrowest to sit beside the tall serif of the logo. */
 @font-face {
-  font-family: 'Roboto Serif Condensed';
+  font-family: 'Noto Serif Display Condensed';
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 600;
   font-display: swap;
-  src: url('/fonts/roboto-serif-condensed-latin.woff2') format('woff2');
+  src: url('/fonts/noto-serif-display-condensed-latin.woff2') format('woff2');
 }
 
 @font-face {
@@ -28,15 +28,17 @@
 :root {
   color-scheme: light;
 
-  /* Cured concrete, the brass line of the logo, and the high-visibility yellow of the crew's shirts. */
+  /* Cured concrete, the sky over a dusk pour, the brass line of the logo, and the yellow of the crew's shirts. */
   --paper: #ffffff;
   --slab: #dfe1de;
   --slab-soft: #f1f2f0;
   --ink: #1c1d1b;
   --ink-body: #353733;
   --ink-muted: #565953;
-  --night: #1c1d1b;
-  --night-body: #c9ccc6;
+  --night: #0c121b;
+  --night-raised: #18212e;
+  --night-body: #bcc5d1;
+  --night-sky: #122a4e;
   --night-line: rgba(255, 255, 255, 0.18);
   --line: #cbcec8;
   --line-field: #7f837b;
@@ -76,7 +78,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink-body antialiased;
+    @apply bg-night font-sans text-ink-body antialiased;
     overflow-wrap: break-word;
   }
 
@@ -86,7 +88,7 @@
 
   h1,
   h2 {
-    @apply font-display text-ink;
+    @apply font-display font-semibold text-ink;
     text-wrap: balance;
   }
 
@@ -149,11 +151,11 @@
   }
 
   .h-page {
-    @apply text-[2.625rem] leading-[1.02] sm:text-6xl lg:text-[4.25rem];
+    @apply text-[3.25rem] leading-[0.98] sm:text-7xl lg:text-[5.5rem];
   }
 
   .h-section {
-    @apply text-[2.125rem] leading-[1.06] sm:text-[2.75rem];
+    @apply text-[2.75rem] leading-none sm:text-6xl lg:text-[4.5rem];
   }
 
   .lead {
@@ -201,6 +203,159 @@
     @apply h-0.5 flex-1 bg-brass;
   }
 
+  /* The logo's box: the top edge breaks around a label. Each edge is its own bar, so it can be drawn. */
+  .open-box {
+    @apply block text-center;
+  }
+
+  .open-box-top {
+    @apply flex items-stretch gap-[0.2em];
+  }
+
+  .open-box-corner,
+  .open-box-body {
+    @apply relative block flex-1;
+  }
+
+  .open-box-corner::before,
+  .open-box-corner::after,
+  .open-box-body::before,
+  .open-box-body::after,
+  .open-box-base {
+    content: '';
+    @apply absolute bg-brass;
+  }
+
+  .open-box-corner::before {
+    @apply inset-x-0 top-1/2 h-[3px];
+  }
+
+  .open-box-corner::after {
+    @apply bottom-0 left-0 top-1/2 w-[3px];
+  }
+
+  .open-box-corner:last-child::after {
+    @apply left-auto right-0;
+  }
+
+  .open-box-body::before {
+    @apply inset-y-0 left-0 w-[3px];
+  }
+
+  .open-box-body::after {
+    @apply inset-y-0 right-0 w-[3px];
+  }
+
+  .open-box-base {
+    @apply inset-x-0 bottom-0 h-[3px];
+  }
+
+  .hero {
+    @apply relative isolate -mt-header overflow-hidden pb-[111vw] pt-header sm:pb-[88vw] lg:pb-0;
+    background: linear-gradient(var(--night-sky) 40%, var(--night));
+  }
+
+  .hero-photo {
+    @apply absolute inset-x-0 bottom-0 -z-10 h-[125vw] w-full bg-transparent sm:h-[96vw];
+    object-position: 8% 0;
+    mask-image: linear-gradient(transparent, #000 18%, #000 76%, transparent);
+  }
+
+  /* Type and picture both scale with the window, so the words stay in the open sky beside the boom. */
+  @media (min-width: 1024px) {
+    .hero {
+      height: 80vw;
+    }
+
+    .hero-photo {
+      @apply inset-y-0 h-full;
+      object-position: 0 0;
+      mask-image: linear-gradient(#000 74%, transparent 99%);
+    }
+
+    .hero::after {
+      content: '';
+      @apply absolute inset-0 -z-10;
+      background: linear-gradient(200deg, var(--night-sky) 32%, transparent 62%);
+      opacity: 0.74;
+    }
+
+    .hero-words {
+      @apply absolute;
+      left: 38.5vw;
+      right: 4vw;
+      top: calc(var(--header-height) + 0.6vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .open-box-drawn .open-box-corner::before {
+      transform-origin: right;
+      animation: draw-across 420ms 150ms ease-in backwards;
+    }
+
+    .open-box-drawn .open-box-corner:last-child::before {
+      transform-origin: left;
+    }
+
+    .open-box-drawn .open-box-corner::after {
+      transform-origin: top;
+      animation: draw-down 160ms 570ms linear backwards;
+    }
+
+    .open-box-drawn .open-box-body::before,
+    .open-box-drawn .open-box-body::after {
+      transform-origin: top;
+      animation: draw-down 380ms 730ms linear backwards;
+    }
+
+    .open-box-drawn .open-box-base {
+      animation: draw-across 560ms 1110ms ease-out backwards;
+    }
+  }
+
+  .close-photo {
+    @apply aspect-[4/5] w-full bg-transparent;
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    .close-photo {
+      @apply absolute inset-y-0 right-0 aspect-auto h-full w-[52%];
+      mask-image: linear-gradient(to right, transparent, #000 30%);
+    }
+  }
+
+  /* On a wide screen every service's photo fills the same frame and the chosen one shows. */
+  .stage-photo {
+    @apply block aspect-[2/1] w-full overflow-hidden;
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
+  @media (min-width: 1024px) {
+    .stage-photo {
+      @apply absolute inset-y-0 right-0 aspect-auto w-[57%] opacity-0 transition-opacity duration-500;
+      pointer-events: none;
+      mask-image:
+        linear-gradient(to right, transparent, #000 38%), linear-gradient(transparent, #000 16%);
+      mask-composite: intersect;
+    }
+
+    .stage-photo img {
+      transform: scale(1.06);
+      transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .is-on .stage-photo {
+      @apply opacity-100;
+      pointer-events: auto;
+    }
+
+    .is-on .stage-photo img {
+      transform: none;
+    }
+  }
+
   .field {
     @apply min-h-[3rem] w-full rounded-sm border border-line-field bg-paper px-4 py-2.5 text-ink transition-colors duration-150 hover:border-ink;
     /* iOS zooms the page into any field set smaller than 16px. */
@@ -213,11 +368,23 @@
 
   /* The safe-area padding clears the phone home indicator. */
   .action-rail {
-    @apply fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper lg:hidden;
+    @apply fixed inset-x-0 bottom-0 z-30 border-t border-night-line bg-night lg:hidden;
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .action-rail .btn {
     @apply min-h-[3rem] px-3;
+  }
+}
+
+@keyframes draw-across {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-down {
+  from {
+    transform: scaleY(0);
   }
 }

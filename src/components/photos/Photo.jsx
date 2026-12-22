@@ -10,7 +10,7 @@ export default function Photo({ name, alt, sizes = '100vw', priority = false, cl
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : undefined}
-      className={`bg-slab object-cover ${className}`}
+      className={`bg-night-raised object-cover ${className}`}
     />
   );
 }

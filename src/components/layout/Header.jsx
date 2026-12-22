@@ -1,25 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { navLinks } from '../../constants/routes/RouteConstants';
+import { useScrolled } from '../../hooks/layout/useScrolled';
 import Logo from './Logo';
 
 const deskLink = ({ isActive }) =>
-  `inline-flex min-h-control items-center border-b-2 font-semibold text-ink transition-colors duration-150 ${
-    isActive ? 'border-brass' : 'border-transparent hover:border-line'
+  `inline-flex min-h-control items-center border-b-2 font-semibold text-white transition-colors duration-150 ${
+    isActive ? 'border-brass' : 'border-transparent hover:border-white/60'
   }`;
 
 const phoneLink = ({ isActive }) =>
-  `flex min-h-[3.5rem] items-center border-b border-line text-xl font-semibold text-ink ${
-    isActive ? 'underline decoration-brass decoration-2 underline-offset-[6px]' : ''
+  `flex min-h-[4rem] items-center border-b border-night-line font-display text-[2rem] font-semibold ${
+    isActive ? 'text-brass' : 'text-white'
   }`;
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
+  const { pathname } = useLocation();
+  const scrolled = useScrolled(60);
   const close = () => setOpen(false);
+  // The home page opens on a photo of the sky, and the header sits in it until the page moves.
+  const clear = pathname === '/' && !scrolled && !open;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -33,13 +38,17 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 h-header border-b border-line bg-paper">
-      <div className="page flex h-full items-center justify-between gap-6">
+    <header
+      className={`on-dark sticky top-0 z-40 h-header transition-colors duration-300 ${
+        clear ? 'bg-transparent' : 'bg-night'
+      }`}
+    >
+      <div className="page flex h-full items-center justify-between gap-6 lg:max-w-none lg:px-[4vw]">
         <Link to="/" onClick={close} className="shrink-0">
-          <Logo className="w-32 lg:w-40" />
+          <Logo light className="w-32 lg:w-40" />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden gap-9 lg:flex">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={deskLink}>
               {link.label}
@@ -47,10 +56,20 @@ export default function Header() {
           ))}
         </nav>
 
-        <a href={phoneHref} className="btn btn-ink hidden tabular-nums lg:inline-flex">
-          <Phone size={iconSize.text} aria-hidden="true" />
-          {company.phone}
-        </a>
+        <div className="hidden items-center gap-7 lg:flex">
+          <a
+            href={phoneHref}
+            className="inline-flex min-h-control items-center gap-2.5 text-lg font-semibold tabular-nums text-white underline-offset-[6px] hover:underline"
+          >
+            <Phone size={iconSize.text} aria-hidden="true" />
+            {company.phone}
+          </a>
+          {!clear && (
+            <Link to="/contact#estimate" className="btn btn-vis min-h-[2.75rem] px-5">
+              Free Estimate
+            </Link>
+          )}
+        </div>
 
         <button
           ref={toggle}
@@ -58,7 +77,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="phone-menu"
           onClick={() => setOpen((current) => !current)}
-          className="-mr-2 inline-flex min-h-control items-center gap-2 px-2 font-semibold text-ink lg:hidden"
+          className="-mr-2 inline-flex min-h-control items-center gap-2 px-2 font-semibold text-white lg:hidden"
         >
           {open ? (
             <X size={iconSize.large} aria-hidden="true" />
@@ -73,9 +92,9 @@ export default function Header() {
         id="phone-menu"
         aria-label="Phone menu"
         hidden={!open}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-height)-var(--rail-height))] overflow-y-auto border-b border-line bg-paper lg:hidden"
+        className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header-height)-var(--rail-height))] overflow-y-auto bg-night lg:hidden"
       >
-        <div className="page pb-6 pt-2">
+        <div className="page pb-6 pt-4">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} onClick={close} className={phoneLink}>
               {link.label}

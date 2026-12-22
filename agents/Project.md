@@ -19,7 +19,7 @@
 
 ## Photos
 
-- Cut each photo to webp at 480, 800, 1200 and 1600 wide in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
+- Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
 
 ## Indexing and the preview note
 
