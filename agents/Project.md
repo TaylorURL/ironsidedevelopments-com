@@ -23,11 +23,11 @@
 - `.text-link` is a link on its own line, `.inline-link` one inside a sentence.
 - `EstimateBand` closes every page but contact, privacy and not found. Give it a `title`, a `text` and a `photo` that differs from the page's first photo and from the closing photo of the pages beside it in the menu.
 
-## Header over a photo
+## Header
 
-- `photoTopPaths` in `src/constants/routes/RouteConstants.js` lists the pages whose first photo runs under the header. Every other page gets the solid header.
-- On a listed page the first section takes `-mt-header`, which pulls it up under the header, and keeps its words below with `pt-header`. The header brings its own shade (`.site-header` in `src/styles/index.css`), so the photo needs no dark top of its own.
-- The header turns solid as soon as the page moves, with no fade, so words never show through it.
+- The header is one solid bar on every page. `EstimateAsks` and the bar carry the same two asks, so a page's first section never needs a third.
+- A first section that fills the screen subtracts `var(--header-height)` from its height, plus `2.25rem` for the preview note.
+- `.bar-link` draws the brass line under the page being read. The names and the lines under them in the phone menu are `navLinks` in `src/constants/routes/RouteConstants.js`.
 
 ## Estimate requests
 
@@ -38,9 +38,10 @@
 
 ## Photos
 
-- Cut each photo to webp at 480, 800, 1200, 1600 and 2000 wide, as far as the original goes (`dusk-pour-2160` is enlarged, because the home page draws it across the whole screen), in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
-- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide (750 where the page loads more photos right below), cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection. Where that cut is still heavy, make it avif (through a PNG, full range, with ffmpeg `libaom-av1`, 10-bit, `-crf 35`, or 30 where fine texture goes soft, `tune=ssim:enable-chroma-deltaq=1`), about 25% lighter, and add `type: 'avif'` to its line.
-- Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the files in `public/photos/`, not from the originals, or the names come back.
+- Cut each photo to webp at 480, 800, 1200, 1600, 2000 and 2560 wide, as far as the original goes and never past it, in `public/photos/`, and add its line to `src/constants/photos/PhotoConstants.js`.
+- Draw a photo no wider than its largest cut divided by 1.4, or it goes soft on a sharp screen. The photos with 2560 originals can fill a screen: power-trowel, river-oaks-driveway, rebar-grid, tank-rings, tank-terminal, crew-backs. Keep the 640 ones (bayou-vista-patio, house-footing) and stone-joints small.
+- A first photo that fills the screen also needs a `-phone` cut at 600 and 900 wide, cropped to what a phone shows, passed as `phone`. It keeps the largest paint under 2.5 seconds on a slow phone connection. Where that cut is still heavy, save it as avif (Pillow, quality 50 to 56) and add `type: 'avif'` to its line.
+- Other companies' names are painted out of the trowel, tear-out, pier and dusk photos. Recut from the largest file in `public/photos/`, not from the originals, or the names come back.
 - `public/brand/og.jpg` (1200 by 630) is the picture shown when a link is shared.
 
 ## Slab drawing

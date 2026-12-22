@@ -4,7 +4,7 @@ import Photo from '../../../components/photos/Photo';
 /** The title runs the width of the page, and the site opens up below it from the air. */
 export default function AerialOpening() {
   return (
-    <section className="on-dark relative isolate -mt-header pt-header">
+    <section className="on-dark relative isolate">
       <div className="px-gutter pt-6 lg:pt-[1.2vw]">
         <h1 className="text-[17.4vw] leading-[0.94] sm:text-[13vw] lg:text-[9.8vw] lg:leading-[0.96]">
           Commercial, industrial <br className="hidden lg:block" />

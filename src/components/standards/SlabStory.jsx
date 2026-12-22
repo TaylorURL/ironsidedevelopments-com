@@ -37,16 +37,16 @@ const steps = [
   {
     title: steelStandard.title,
     body: `Rebar is tied in a grid inside the forms before the pour. ${steelStandard.body}`,
-    photo: 'rebar-grid',
-    alt: 'A wide rebar grid inside wooden forms on a cleared lot',
-    caption: 'Rebar tied and forms set across a full building pad.',
+    photo: 'industrial-forms',
+    alt: 'Wooden forms around a rebar grid inside an industrial plant, with a crew in hard hats',
+    caption: 'Forms and rebar tied in place for a plant foundation.',
   },
   {
     title: mixStandard.title,
     body: `${mixStandard.body} It is poured over the steel, leveled off and worked smooth.`,
-    photo: 'slab-trowel',
-    alt: 'A crew member riding a power trowel across a fresh gray slab',
-    caption: 'A ride-on trowel bringing a fresh slab to a smooth finish.',
+    photo: 'dusk-slab',
+    alt: "A pump truck's boom reaching over a wide wet slab at sunset",
+    caption: 'A pump boom placing concrete on a large slab.',
   },
   { title: oversight.title, body: oversight.body, closing: paperwork },
 ];

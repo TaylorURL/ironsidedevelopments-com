@@ -25,14 +25,14 @@ export default function AboutView() {
 
   return (
     <div className="bg-night text-night-body">
-      <section className="on-dark relative -mt-header">
+      <section className="on-dark relative">
         <Photo
           name="crew-backs"
           alt="Three crew members in yellow Ironside shirts at the edge of a foundation, with steel laid and a pump hose overhead"
           sizes="(min-width: 1024px) 100vw, 130vw"
           phone="crew-backs-phone"
           priority
-          className="h-[calc(132vw+var(--header-height))] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(64.4vw,calc(100svh-1rem))] lg:min-h-[34rem] lg:object-[50%_34%] lg:[@media(max-height:799px)]:object-[50%_21%]"
+          className="h-[132vw] w-full object-[100%_50%] sm:h-[100vw] lg:h-[min(60vw,calc(100svh-var(--header-height)-2.25rem))] lg:min-h-[34rem] lg:object-[50%_34%] lg:[@media(max-height:799px)]:object-[50%_21%]"
         />
         <div className="relative -mt-14 w-fit bg-night pr-gutter pt-6 sm:-mt-20 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pb-12 lg:pr-9 lg:pt-10">
           <h1 className="pl-gutter text-[min(12.2vw,5.5rem)] leading-[0.95] lg:text-[min(5.4vw,6rem)]">
@@ -78,8 +78,8 @@ export default function AboutView() {
       <section className="on-dark">
         <div className="relative">
           <Photo
-            name="industrial-forms"
-            alt="Workers in hard hats behind timber forms and tied steel at an industrial plant"
+            name="rebar-grid"
+            alt="A wide rebar grid inside wooden forms on a cleared lot"
             className="aspect-[4/3] w-full object-[50%_62%] sm:aspect-[2/1] lg:aspect-[2.2/1]"
           />
           <h2 className="h-section absolute bottom-0 left-0 bg-night pb-5 pl-gutter pr-8 pt-6 lg:pb-9 lg:pr-12 lg:pt-10">

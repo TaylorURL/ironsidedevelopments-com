@@ -31,30 +31,35 @@ export default function HomeView() {
     <div className="bg-night text-night-body">
       <section className="hero on-dark">
         <Photo
-          name="dusk-pour"
-          alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-          phone="dusk-pour-phone"
+          name="power-trowel"
+          alt="A crew member riding a power trowel across a fresh slab, with a pump truck's boom arched overhead"
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          phone="power-trowel-phone"
           priority
-          className="hero-photo"
+          className="aspect-[6/5] w-full object-[50%_70%] sm:aspect-[8/5] lg:col-start-2 lg:row-start-1 lg:aspect-auto lg:h-full lg:object-[50%_60%]"
         />
-        <div className="hero-words px-gutter pt-4 lg:p-0">
+        <div className="flex flex-col justify-center px-gutter pb-14 pt-6 lg:col-start-1 lg:row-start-1 lg:py-6 lg:pr-[2vw] xl:pr-[3.5vw]">
           <h1>
             <OpenBox
               as="span"
               drawn
               label="Concrete"
-              labelClass="block text-[21.5vw] leading-[0.95] sm:text-[18vw] lg:text-[9.4vw]"
-              bodyClass="px-1 pb-5 text-[11.8vw] leading-[0.95] sm:pb-8 sm:text-[12vw] lg:pb-[1.8vw] lg:text-[7.4vw] lg:leading-[0.92]"
+              labelClass="block text-[19vw] leading-[0.95] sm:text-[16vw] lg:text-[min(7.4vw,12svh)]"
+              bodyClass="px-1 pb-5 text-[11.8vw] leading-[0.95] sm:pb-8 sm:text-[11.5vw] lg:pb-[1.6vw] lg:text-[min(5vw,8.2svh)]"
             >
               done right across <br />
               Greater Houston
             </OpenBox>
           </h1>
-          <p className="mx-auto mt-5 max-w-[44ch] text-center text-lg leading-snug text-white lg:mt-[1.6vw] lg:max-w-[62ch]">
+          <p className="mt-5 max-w-[46ch] text-lg leading-snug text-white lg:mt-[3svh] lg:text-xl lg:leading-snug">
             Driveways, patios and foundations for homeowners. Slabs, piers and site work for
             builders, businesses and industrial plants.
           </p>
-          <EstimateAsks className="mt-[1.6vw] hidden justify-center lg:flex" />
+          <EstimateAsks className="mt-[3.2svh] hidden lg:flex" />
+          <p className="mt-5 lg:mt-[3svh]">
+            <strong className="font-semibold text-white">{company.rating.value} on Google</strong>,
+            from {company.rating.count} reviews
+          </p>
         </div>
       </section>
 

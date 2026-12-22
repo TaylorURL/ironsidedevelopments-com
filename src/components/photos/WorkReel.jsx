@@ -6,7 +6,7 @@ import Photo from './Photo';
 
 const frames = [
   { ...homeProjects[0], corner: 'lg:right-0', crop: 'object-[45%_50%]' },
-  { ...siteProjects[2], corner: 'lg:left-0', crop: 'object-[50%_62%]', last: true },
+  { ...siteProjects[5], corner: 'lg:left-0', crop: 'object-[50%_50%]', last: true },
 ];
 
 /** Whole-screen pictures of the work; on a wide screen each one slides over the last. */
@@ -16,7 +16,10 @@ export default function WorkReel() {
       <h2 className="sr-only">Some of our work</h2>
       <ul>
         {frames.map((frame) => (
-          <li key={frame.photo} className="relative lg:sticky lg:top-0 lg:h-svh lg:min-h-[40rem]">
+          <li
+            key={frame.photo}
+            className="relative lg:sticky lg:top-header lg:h-[calc(100svh-var(--header-height))] lg:min-h-[36rem]"
+          >
             <Photo
               name={frame.photo}
               alt={frame.alt}

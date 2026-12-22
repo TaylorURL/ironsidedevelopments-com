@@ -32,7 +32,7 @@ export default function ProjectsView() {
   return (
     <>
       <div className="on-dark overflow-x-clip bg-night text-night-body">
-        <section className="-mt-header px-gutter pt-[calc(var(--header-height)+1rem)] md:pt-[calc(var(--header-height)+1.6vw)]">
+        <section className="px-gutter pt-5 md:pt-[2vw]">
           <OpenBox
             drawn
             label={<h1 className="leading-[0.8]">Our work</h1>}
