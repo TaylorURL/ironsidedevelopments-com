@@ -130,7 +130,7 @@ export default function ProjectsView() {
           shape="aspect-[4/5] md:aspect-video object-[56%_50%]"
           zoom={2.25}
           className="flex flex-col-reverse pt-16 md:pt-[9.5vw]"
-          captionClass="mb-6 px-5 md:mb-[3vw] md:flex md:items-end md:justify-between md:gap-8 md:px-[4vw] lg:[&_h2]:whitespace-nowrap"
+          captionClass="mb-6 px-5 md:mb-[2.5vw] md:px-[4vw] [&>p]:max-w-none"
         />
 
         <p className="px-5 py-20 font-display text-[2.75rem] font-semibold leading-[1.05] text-white md:px-[4vw] md:py-[9vw] md:text-[6.6vw] [text-wrap:balance]">
