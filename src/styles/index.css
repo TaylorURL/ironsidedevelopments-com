@@ -520,7 +520,7 @@
   padding-top: 1.5rem;
 }
 
-.slab-closing h3 {
+.slab-step .slab-closing h3 {
   font-size: 1.75rem;
 }
 
@@ -544,7 +544,7 @@
     font-size: 3rem;
   }
 
-  .slab-closing h3 {
+  .slab-step .slab-closing h3 {
     font-size: 2.25rem;
   }
 
