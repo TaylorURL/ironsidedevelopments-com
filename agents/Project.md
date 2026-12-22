@@ -44,7 +44,7 @@
 
 ## Slab drawing
 
-- `scripts/draw-slab.mjs` draws the cutaway in the home page's "On every job". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
+- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand.
 - Every layer shares one canvas, so they line up when stacked. The scroll effect is CSS alone, at the end of `src/styles/index.css`; without it the slab stands finished beside all the words.
 
 ## Indexing and the preview note
