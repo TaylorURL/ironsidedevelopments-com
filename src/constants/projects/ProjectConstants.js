@@ -80,22 +80,17 @@ export const siteProjects = [
 const jobs = [...homeProjects, ...siteProjects];
 
 // Smallest to largest: `wide` and `phone` are the drawn width as a share of the window. The 640 px
-// originals come first because they go soft any larger. `cut` keeps another company's name out.
+// originals come first because they go soft any larger. The crew photo closes the page instead.
 export const exhibition = [
   { photo: 'bayou-vista-patio', wide: 26, phone: 64 },
   { photo: 'house-footing', wide: 30, phone: 40 },
   { photo: 'drilled-piers', wide: 32, phone: 46 },
-  { photo: 'industrial-forms', wide: 40, phone: 70 },
-  { photo: 'crew-pour', wide: 46, phone: 76 },
-  { photo: 'tear-out', wide: 50, phone: 80 },
-  { photo: 'power-trowel', cut: 'slab-finishing', wide: 58, phone: 84 },
-  { photo: 'dusk-pour', cut: 'dusk-slab', wide: 66, phone: 88 },
+  { photo: 'industrial-forms', wide: 40, phone: 72 },
+  { photo: 'tear-out', wide: 46, phone: 78 },
+  { photo: 'power-trowel', wide: 58, phone: 84 },
+  { photo: 'dusk-pour', wide: 66, phone: 88 },
   { photo: 'tank-terminal', wide: 72, phone: 92 },
   { photo: 'river-oaks-driveway', wide: 82, phone: 96 },
   { photo: 'rebar-grid', wide: 92, phone: 100 },
   { photo: 'tank-rings', wide: 100, phone: 100 },
-].map(({ photo, cut = photo, ...size }) => ({
-  ...jobs.find((job) => job.photo === photo),
-  ...size,
-  photo: cut,
-}));
+].map((place) => ({ ...jobs.find((job) => job.photo === place.photo), ...place }));

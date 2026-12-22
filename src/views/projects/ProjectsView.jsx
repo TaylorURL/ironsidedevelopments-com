@@ -2,7 +2,7 @@ import { useState } from 'react';
 import OpenBox from '../../components/layout/OpenBox';
 import EstimateBand from '../../components/page-bands/EstimateBand';
 import { company } from '../../constants/companies/CompanyConstants';
-import { exhibition } from '../../constants/projects/ProjectConstants';
+import { exhibition, homeProjects } from '../../constants/projects/ProjectConstants';
 import { useGrowIn } from '../../hooks/projects/useGrowIn';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
@@ -18,6 +18,8 @@ export const metadata = {
 
 const jsonLd = [breadcrumbSchema('Our Work', metadata.path)];
 
+const crew = homeProjects[1];
+
 const socialLink =
   'text-white underline decoration-brass decoration-2 underline-offset-[0.14em] transition-colors duration-150 hover:decoration-white';
 
@@ -30,7 +32,7 @@ export default function ProjectsView() {
   return (
     <>
       <div className="on-dark overflow-x-clip bg-night text-night-body">
-        <section className="px-5 pt-4 md:px-[4vw] md:pt-[1.6vw]">
+        <section className="-mt-header px-5 pt-[calc(var(--header-height)+1rem)] md:px-[4vw] md:pt-[calc(var(--header-height)+1.6vw)]">
           <OpenBox
             drawn
             label={<h1 className="leading-[0.8]">Our work</h1>}
@@ -66,42 +68,35 @@ export default function ProjectsView() {
         <div className="pt-16 md:flex md:justify-between md:px-[4vw] md:pt-[9vw]">
           <HungPhoto
             {...hang(3)}
-            className="md:mt-[6vw] md:w-[--wide]"
+            className="flex flex-col items-end md:mt-[6vw] md:block md:w-[--wide]"
             shape="aspect-square"
-            captionClass="mt-4 px-5 md:px-0"
+            captionClass="mt-4 w-[--phone] pr-5 md:pr-0"
           />
           <HungPhoto
             {...hang(4)}
-            shape="aspect-square"
-            className="flex flex-col items-end pt-16 md:block md:w-[--wide] md:pt-0"
-            captionClass="mt-4 w-[--phone] pr-5 md:pr-0"
+            shape="aspect-square object-[50%_10%]"
+            className="pt-16 md:w-[--wide] md:pt-0"
+            captionClass="mt-4 px-5 md:px-0"
           />
         </div>
 
         <HungPhoto
           {...hang(5)}
-          shape="aspect-[5/4] object-[50%_22%]"
-          className="pt-16 md:flex md:items-end md:gap-[4vw] md:pt-[9.5vw]"
-          captionClass="mt-4 px-5 md:mt-0 md:px-0 md:pr-[4vw]"
-        />
-
-        <HungPhoto
-          {...hang(6)}
-          shape="aspect-square md:aspect-[5/4]"
+          shape="aspect-square md:aspect-[5/4] object-[50%_66%]"
           notch="left-0"
-          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[4vw] md:pt-[8vw]"
+          className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[4vw] md:pt-[9.5vw]"
           captionClass="mt-4 w-[--phone] pr-5 md:mt-0 md:w-auto md:flex-1 md:pl-[4vw] md:pr-0"
         />
 
         <HungPhoto
-          {...hang(7)}
-          shape="aspect-[6/5] md:aspect-[3/2] object-[50%_70%]"
+          {...hang(6)}
+          shape="aspect-[6/5] md:aspect-[3/2] object-[50%_36%]"
           className="pt-16 md:flex md:flex-col md:items-center md:pt-[9.5vw]"
           captionClass="mt-4 px-5 md:mt-[2vw] md:flex md:w-[--wide] md:items-end md:justify-between md:gap-8 md:px-0"
         />
 
         <HungPhoto
-          {...hang(8)}
+          {...hang(7)}
           shape="aspect-[16/10] md:aspect-[16/9]"
           notch="left-0"
           className="flex flex-col items-end pt-16 md:flex-row-reverse md:gap-[2.5vw] md:pt-[9.5vw]"
@@ -109,7 +104,7 @@ export default function ProjectsView() {
         />
 
         <HungPhoto
-          {...hang(9)}
+          {...hang(8)}
           shape="aspect-[4/3]"
           notch="left-0"
           className="relative pt-16 md:pt-[9.5vw]"
@@ -117,7 +112,7 @@ export default function ProjectsView() {
         />
 
         <HungPhoto
-          {...hang(10)}
+          {...hang(9)}
           shape="aspect-[3/2] md:aspect-[2560/1162]"
           zoom={1.5}
           className="pt-16 md:px-[4vw] md:pt-[9.5vw]"
@@ -125,7 +120,7 @@ export default function ProjectsView() {
         />
 
         <HungPhoto
-          {...hang(11)}
+          {...hang(10)}
           photoRef={finale}
           shape="aspect-[4/5] md:aspect-video object-[56%_50%]"
           zoom={2.25}
@@ -151,7 +146,7 @@ export default function ProjectsView() {
           onClose={() => setShown(null)}
         />
       </div>
-      <EstimateBand title="Tell us about your job" />
+      <EstimateBand title="Tell us about your job" photo={crew.photo} alt={crew.alt} />
     </>
   );
 }

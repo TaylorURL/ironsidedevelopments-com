@@ -17,8 +17,6 @@ const photos = {
   'industrial-forms': { widths: [480, 800, 1200, 1396], width: 1396, height: 1396 },
   'drilled-piers': { widths: [480, 800, 933], width: 933, height: 1920 },
   'power-trowel': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 2560 },
-  'slab-finishing': { widths: [480, 800, 1200, 1575], width: 1575, height: 1575 },
-  'dusk-slab': { widths: [480, 800, 1200, 1440], width: 1440, height: 1180 },
   'tank-rings': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
 };
 
