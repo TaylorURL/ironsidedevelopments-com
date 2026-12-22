@@ -1,28 +1,29 @@
 import { standards } from '../../constants/companies/CompanyConstants';
+import { useStepsReached } from '../../hooks/standards/useStepsReached';
 import Photo from '../photos/Photo';
 
 const [oversight, steelStandard, mixStandard, paperwork] = standards;
 
-// Drawing order, back to front. Files that share a layer travel together.
+// Drawing order, back to front. Files that share a layer travel together, and land with step `lands`.
 const parts = [
   { file: 'ground', layer: 'ground' },
-  { file: 'forms-shadow', layer: 'forms-shadow' },
-  { file: 'forms-back', layer: 'forms' },
-  { file: 'steel-shadow', layer: 'steel-shadow' },
-  { file: 'steel', layer: 'steel' },
+  { file: 'forms-shadow', layer: 'forms-shadow', lands: 1 },
+  { file: 'forms-back', layer: 'forms', lands: 1 },
+  { file: 'steel-shadow', layer: 'steel-shadow', lands: 2 },
+  { file: 'steel', layer: 'steel', lands: 2 },
   { file: 'ground-front', layer: 'ground' },
-  { file: 'mix', layer: 'mix' },
-  { file: 'finish', layer: 'finish' },
-  { file: 'level', layer: 'level' },
-  { file: 'forms-front', layer: 'forms' },
+  { file: 'mix', layer: 'mix', lands: 3 },
+  { file: 'finish', layer: 'finish', lands: 3 },
+  { file: 'level', layer: 'level', lands: 4 },
+  { file: 'forms-front', layer: 'forms', lands: 1 },
 ];
 
 // Where each name sits and where its line ends, as percentages of the drawing.
 const labels = [
-  { layer: 'finish', text: 'Finish', left: 40, top: 1.8, bottom: 17.1 },
-  { layer: 'mix', text: 'Ready-mix', left: 53.5, top: 7.7, bottom: 25.2 },
-  { layer: 'steel', text: 'Steel', left: 69.6, top: 15.3, bottom: 33.3 },
-  { layer: 'forms', text: 'Forms', left: 80, top: 20.2, bottom: 32.9 },
+  { layer: 'finish', lands: 3, text: 'Finish', left: 40, top: 1.8, bottom: 17.1 },
+  { layer: 'mix', lands: 3, text: 'Ready-mix', left: 53.5, top: 7.7, bottom: 25.2 },
+  { layer: 'steel', lands: 2, text: 'Steel', left: 69.6, top: 15.3, bottom: 33.3 },
+  { layer: 'forms', lands: 1, text: 'Forms', left: 80, top: 20.2, bottom: 32.9 },
 ];
 
 const steps = [
@@ -53,32 +54,39 @@ const steps = [
 // The word joiner keeps a hyphenated word on one line.
 const joined = (text) => text.replaceAll('-', '-\u2060');
 
-/** How a slab is built, with the company's standards where they apply. Its layers land as the words scroll. */
+/** How a slab is built, with the company's standards where they apply. Its layers land as their steps scroll up. */
 export default function SlabStory() {
+  const [list, reached] = useStepsReached(0.3);
+  const waits = ({ lands }) => (reached !== null && lands > reached) || undefined;
+
   return (
     <section className="slab-story on-dark">
       <h2 className="slab-heading">How a slab goes together</h2>
       <div className="slab-stage">
         <div className="slab-drawing">
           {parts.map((part, index) => (
-            <img
-              key={part.file}
-              src={`/slab/${part.file}.svg`}
-              width="1840"
-              height="1380"
-              loading="lazy"
-              alt={
-                index === 0
-                  ? 'Cutaway of a concrete slab: prepared ground, wooden forms, a tied steel grid, wet concrete and the finished surface with a level on it'
-                  : ''
-              }
-              className={`slab-layer slab-${part.layer}`}
-            />
+            <picture key={part.file}>
+              <source media="(max-width: 1023px)" srcSet={`/slab/${part.file}.webp`} />
+              <img
+                src={`/slab/${part.file}.svg`}
+                width="1840"
+                height="1380"
+                loading="lazy"
+                alt={
+                  index === 0
+                    ? 'Cutaway of a concrete slab: prepared ground, wooden forms, a tied steel grid, wet concrete and the finished surface with a level on it'
+                    : ''
+                }
+                data-waiting={waits(part)}
+                className={`slab-layer slab-${part.layer}`}
+              />
+            </picture>
           ))}
           <div aria-hidden="true">
             {labels.map((label) => (
               <span
                 key={label.layer}
+                data-waiting={waits(label)}
                 className={`slab-label slab-label-${label.layer}`}
                 style={{
                   left: `${label.left}%`,
@@ -92,7 +100,7 @@ export default function SlabStory() {
           </div>
         </div>
       </div>
-      <ol className="slab-steps">
+      <ol ref={list} className="slab-steps">
         {steps.map((step) => (
           <li key={step.title} className="slab-step">
             <h3>{joined(step.title)}</h3>

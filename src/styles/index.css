@@ -475,7 +475,8 @@
 }
 
 /* The slab story. The drawing is pinned while the steps scroll past it, and its layers land in turn.
-   Without scroll timelines, or with reduced motion, it stands finished beside the words. */
+   With a mouse on a wide screen the scroll moves them. On touch each one drops by itself when its step
+   comes up, so it never hangs half way. Otherwise, or with reduced motion, the slab stands finished. */
 .slab-story {
   position: relative;
   background: var(--night);
@@ -503,8 +504,11 @@
   height: 38svh;
   display: flex;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
   background: radial-gradient(closest-side, var(--night-glow), var(--night));
+  /* Softens the edge the words pass under. */
+  box-shadow: 0 0.75rem 1rem 0.25rem var(--night);
 }
 
 /* The floating layers fade out at the top edge instead of being cut by it. */
@@ -520,7 +524,7 @@
   position: relative;
   flex: none;
   width: min(108vw, 52svh);
-  margin: 0.75rem 0 0 -1vw;
+  margin-top: 0.75rem;
   aspect-ratio: 1840 / 1380;
 }
 
@@ -539,7 +543,7 @@
   align-items: center;
   width: 0;
   white-space: nowrap;
-  font-size: 0.8125rem;
+  font-size: clamp(0.6875rem, 3.4vw, 0.8125rem);
   font-weight: 600;
   line-height: 1.25;
   color: #ffffff;
@@ -609,12 +613,10 @@
 @media (min-width: 640px) {
   .slab-stage {
     height: 46svh;
-    justify-content: center;
   }
 
   .slab-drawing {
     width: min(100vw, 64svh);
-    margin-inline: 0;
   }
 
   .slab-step h3 {
@@ -649,6 +651,7 @@
 
   .slab-stage {
     grid-area: 1 / 2 / span 2;
+    box-shadow: none;
     justify-content: flex-start;
     height: var(--panel);
   }
@@ -689,8 +692,62 @@
   }
 }
 
+/* A phone on its side has no room to pin the drawing over the words. */
+@media (max-width: 1023px) and (max-height: 500px) {
+  .slab-stage {
+    position: static;
+    height: auto;
+    padding-bottom: 1rem;
+  }
+
+  .slab-drawing {
+    width: min(100vw, 110svh);
+  }
+
+  .slab-step {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1023px) and (min-height: 501px),
+  (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (hover: none) {
+  .slab-layer:not(.slab-ground),
+  .slab-label {
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--after, 0s),
+      opacity 0.3s ease-out var(--after, 0s);
+    will-change: transform, opacity;
+  }
+
+  .slab-forms-shadow,
+  .slab-steel-shadow {
+    --after: 0.2s;
+  }
+
+  .slab-finish {
+    --after: 0.45s;
+  }
+
+  .slab-label {
+    --after: 0.6s;
+  }
+
+  .slab-label-finish {
+    --after: 0.9s;
+  }
+
+  .slab-story [data-waiting] {
+    --after: 0s;
+    opacity: 0;
+  }
+
+  .slab-layer[data-waiting]:not(.slab-forms-shadow, .slab-steel-shadow) {
+    transform: translateY(-14%);
+  }
+}
+
 @supports (animation-timeline: --slab) and (timeline-scope: --slab) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (hover: hover) {
     .slab-layer:not(.slab-ground),
     .slab-label {
       animation: linear both;
