@@ -45,10 +45,11 @@ export default function HomeView() {
   return (
     <div className="bg-night text-night-body">
       <section className="hero on-dark">
+        {/* Phones ask for a smaller cut than they draw: the night photo hides it and it paints sooner. */}
         <Photo
           name="dusk-pour"
           alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-          sizes="(min-width: 1024px) 100vw, 110vw"
+          sizes="(min-width: 640px) 100vw, 82vw"
           priority
           className="hero-photo"
         />
