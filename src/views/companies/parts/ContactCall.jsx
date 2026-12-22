@@ -6,7 +6,7 @@ import { company, phoneHref } from '../../../constants/companies/CompanyConstant
  * On a wide screen it holds still while the form beside it scrolls. */
 export default function ContactCall() {
   return (
-    <div className="relative isolate overflow-hidden lg:sticky lg:top-0 lg:h-svh lg:min-h-[40rem] lg:self-start bg-[linear-gradient(var(--night-sky)_35%,var(--night))] px-gutter pb-[62vw] pt-[calc(var(--header-height)+1rem)] text-center sm:pb-[52vw] lg:px-[3.5vw] lg:pb-0 lg:pt-[calc(var(--header-height)+2.4vw)]">
+    <div className="relative isolate overflow-hidden lg:sticky lg:top-header lg:h-[calc(100svh-var(--header-height))] lg:min-h-[36rem] lg:self-start bg-[linear-gradient(var(--night-sky)_35%,var(--night))] px-gutter pb-[62vw] pt-5 text-center sm:pb-[52vw] lg:px-[3.5vw] lg:pb-0 lg:pt-[2.4vw]">
       <Photo
         name="dusk-slab"
         alt="A pump truck's boom reaching over a wide wet slab at sunset"

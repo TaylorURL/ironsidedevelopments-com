@@ -11,8 +11,8 @@ export default function JointDetail() {
         <Photo
           name="turf-joints"
           alt="Lines of green turf crossing between pale concrete panels, seen from above"
-          sizes="(min-width: 1024px) 70vw, 130vw"
-          className="aspect-square w-full object-[42%_50%] sm:aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+          sizes="(min-width: 1024px) 64vw, 100vw"
+          className="aspect-square w-full object-[50%_50%] sm:aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
         />
         <figcaption className="relative -mt-12 w-fit bg-night pl-gutter pr-7 pt-5 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:pb-8 lg:pr-10 lg:pt-7">
           <span className="block font-display text-[2rem] font-semibold leading-none text-white lg:text-[2.5rem]">
@@ -40,8 +40,8 @@ export default function JointDetail() {
           <Photo
             name="stone-joints"
             alt="Black stone laid between concrete patio panels"
-            sizes="(min-width: 1024px) 35vw, 100vw"
-            className="aspect-[2/1] w-full max-w-[40rem]"
+            sizes="384px"
+            className="aspect-[2/1] w-full max-w-sm"
           />
           <figcaption className="mt-5">
             <span className="block font-display text-[2rem] font-semibold leading-none text-white lg:text-[2.5rem]">

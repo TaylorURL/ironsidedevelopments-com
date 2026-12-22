@@ -183,7 +183,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-sm border-2 border-transparent px-6 text-center text-base font-semibold leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98];
+    @apply inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 whitespace-nowrap rounded-sm border-2 border-transparent px-6 text-center text-base font-semibold leading-tight transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98];
   }
 
   /* Without scripts a waiting button never wakes, so it must not look ready. */
@@ -261,77 +261,30 @@
     @apply inset-x-0 bottom-0 h-[3px];
   }
 
-  /* Shades whatever photo lies under the clear header, so its links read on a bright one too. */
-  .site-header::before {
+  /* A brass line under the page being read, and drawn under a link the pointer is on. */
+  .bar-link {
+    @apply relative flex h-full items-center whitespace-nowrap font-semibold text-white;
+  }
+
+  .bar-link::after {
     content: '';
-    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[130%] opacity-0;
-    background: linear-gradient(var(--night) 40%, transparent);
+    @apply absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brass transition-transform duration-200 ease-out;
   }
 
-  /* Only clearing fades: going solid is instant, so words never show through behind the logo. */
-  .site-header.is-clear {
-    @apply transition-colors duration-300;
+  .bar-link:hover::after,
+  .bar-link[aria-current]::after {
+    @apply scale-x-100;
   }
 
-  /* Without scripts it can never turn solid on a scroll, so it starts that way. */
-  @media (scripting: none) {
-    .site-header.is-clear {
-      @apply bg-night;
-    }
+  .phone-menu {
+    animation: menu-in 200ms ease-out;
   }
 
-  .site-header.is-clear::before {
-    opacity: 0.72;
-    transition: opacity 300ms;
-  }
-
-  .hero {
-    @apply relative isolate -mt-header overflow-hidden pb-[111vw] pt-header sm:pb-[88vw] lg:pb-0;
-    background: linear-gradient(var(--night-sky) 40%, var(--night));
-  }
-
-  .hero-photo {
-    @apply absolute inset-x-0 bottom-0 -z-10 h-[125vw] w-full bg-transparent sm:h-[96vw];
-    object-position: 8% 0;
-    mask-image: linear-gradient(transparent, #000 18%, #000 76%, transparent);
-  }
-
-  /* Type and picture both scale with the window, so the words stay in the open sky beside the boom. */
+  /* One screen: the words beside the photo, which is never drawn larger than its original. */
   @media (min-width: 1024px) {
     .hero {
-      height: 80vw;
-    }
-
-    .hero-photo {
-      @apply inset-y-0 h-full;
-      object-position: 0 0;
-      mask-image: linear-gradient(#000 74%, transparent 99%);
-    }
-
-    .hero::before,
-    .hero::after {
-      content: '';
-      @apply absolute inset-0;
-    }
-
-    .hero::before {
-      z-index: -5;
-      background: linear-gradient(200deg, var(--night-sky) 32%, transparent 62%);
-      opacity: 0.74;
-    }
-
-    /* Film grain at the screen's own resolution, over a photo that is enlarged on wide screens. */
-    .hero::after {
-      z-index: -4;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.4 -1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
-      opacity: 0.12;
-    }
-
-    .hero-words {
-      @apply absolute;
-      left: 38.5vw;
-      right: var(--gutter);
-      top: calc(var(--header-height) + 0.6vw);
+      @apply grid grid-cols-[46fr_54fr] grid-rows-[100%];
+      height: clamp(30rem, calc(100svh - var(--header-height) - 2.25rem), 62rem);
     }
   }
 
@@ -459,6 +412,13 @@
 
   .action-rail .btn {
     @apply min-h-[3rem] px-3;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
   }
 }
 
@@ -591,9 +551,9 @@
   aspect-ratio: 13 / 5;
 }
 
-.slab-proof[src*='slab-trowel'] {
+.slab-proof[src*='dusk-slab'] {
   aspect-ratio: 4 / 3;
-  object-position: 50% 0;
+  object-position: 50% 80%;
 }
 
 .slab-caption {
@@ -631,7 +591,7 @@
     aspect-ratio: 3 / 1;
   }
 
-  .slab-proof[src*='slab-trowel'] {
+  .slab-proof[src*='dusk-slab'] {
     max-width: 28rem;
   }
 }

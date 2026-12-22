@@ -22,8 +22,9 @@ const panels = {
     photo: {
       name: 'bayou-vista-patio',
       alt: 'A concrete patio with black stone borders beside a canal and a red railed deck',
-      sizes: '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw',
-      className: 'aspect-[4/3] w-full object-[50%_70%] lg:aspect-[6/5]',
+      sizes: '(min-width: 1024px) 416px, (min-width: 768px) 50vw, 100vw',
+      className:
+        'aspect-[4/3] w-full object-[50%_70%] lg:aspect-[6/5] lg:w-[26rem] lg:max-w-full lg:self-end',
     },
   },
   foundations: {
