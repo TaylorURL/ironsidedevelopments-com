@@ -7,7 +7,7 @@ export default function FAQList({ faqs }) {
     <div className="border-t border-night-line">
       {faqs.map((faq, index) => (
         <details key={faq.question} open={index === 0} className="group border-b border-night-line">
-          <summary className="flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 py-5 text-xl font-semibold text-white transition-colors duration-150 hover:text-vis [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-[1.75rem] font-semibold leading-tight text-white lg:text-[2.125rem] transition-colors duration-150 hover:text-vis [&::-webkit-details-marker]:hidden">
             {faq.question}
             <Plus
               size={iconSize.large}

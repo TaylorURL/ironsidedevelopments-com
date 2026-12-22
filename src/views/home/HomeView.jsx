@@ -8,7 +8,7 @@ import ReviewQuote from '../../components/reviews/ReviewQuote';
 import ServiceStage from '../../components/services/ServiceStage';
 import { company, phoneHref, standards } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
-import { homeProjects } from '../../constants/projects/ProjectConstants';
+import { homeProjects, siteProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
 
@@ -22,7 +22,7 @@ export const metadata = {
 const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
 const footing = homeProjects[2];
-const patio = homeProjects[3];
+const pad = siteProjects[5];
 
 function StandardPair({ pair }) {
   return (
@@ -118,44 +118,29 @@ export default function HomeView() {
       </section>
 
       <section className="on-dark">
-        <div className="page py-20 lg:py-32">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_30rem] lg:gap-20">
-            <div>
-              <h2 className="font-sans text-xl font-semibold">
-                Our office is near Clear Lake, and we work in these counties
-              </h2>
-              <p className="mt-6 font-display text-[2.75rem] font-semibold leading-[1.02] text-white lg:text-[4.75rem]">
-                {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
-              </p>
-            </div>
-            <figure className="md:self-end">
-              <Photo
-                name={patio.photo}
-                alt={patio.alt}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="aspect-[4/3] w-full"
-              />
-              <figcaption className="mt-4">
-                <span className="font-semibold text-white">{patio.title}.</span> {patio.body}
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="on-dark">
-        <div className="page grid gap-8 pb-20 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:pb-32">
+        <h2 className="page pt-20 text-center font-sans text-xl font-semibold lg:pt-28">
+          Our office is near Clear Lake, and we work in these counties
+        </h2>
+        <p className="county-roll">
+          {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
+        </p>
+        <Photo
+          name={pad.photo}
+          alt={pad.alt}
+          sizes="(min-width: 640px) 100vw, 170vw"
+          className="pad-photo"
+        />
+        <div className="page grid gap-10 pb-20 pt-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:pb-28 lg:pt-10">
           <div className="flex flex-col justify-between gap-6">
             <h2 className="h-section">Before you call</h2>
-            <p className="max-w-[30ch] text-lg leading-relaxed">
-              For anything else about your job, ask us at{' '}
+            <p className="text-lg leading-relaxed">
+              Ask us anything about your job
               <a
                 href={phoneHref}
-                className="font-semibold tabular-nums text-white underline underline-offset-4"
+                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-white underline decoration-brass decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
               >
                 {company.phone}
               </a>
-              .
             </p>
           </div>
           <FAQList faqs={homeFAQs} />
