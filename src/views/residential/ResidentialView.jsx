@@ -25,9 +25,10 @@ export default function ResidentialView() {
       <JointDetail />
       <HomeownerReviews />
       <EstimateBand
-        title="Planning a pour at home?"
+        title="Have a job at home?"
         text="Send the address, a rough size and a photo if you have one. The estimate is free."
         photo="crew-forms"
+        alt="Two crew members in yellow Ironside shirts setting wooden forms around a rebar grid"
       />
     </div>
   );
