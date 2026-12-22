@@ -22,6 +22,7 @@ const photos = {
   'stone-joints': { widths: [360, 490], width: 490, height: 190 },
   'terminal-aerial': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
   'trowel-rider': { widths: [480, 800, 1200], width: 1550, height: 2000 },
+  'tank-rings': { widths: [480, 800, 1200, 1600, 2000], width: 2560, height: 1440 },
 };
 
 /** The attributes an `img` needs for a named photo. */
