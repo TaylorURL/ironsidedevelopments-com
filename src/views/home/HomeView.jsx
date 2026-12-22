@@ -48,7 +48,7 @@ export default function HomeView() {
         <Photo
           name="dusk-pour"
           alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-          sizes="(min-width: 1024px) 100vw, 125vw"
+          sizes="(min-width: 1024px) 100vw, 110vw"
           priority
           className="hero-photo"
         />
