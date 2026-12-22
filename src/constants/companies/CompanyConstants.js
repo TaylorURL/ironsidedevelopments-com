@@ -52,6 +52,9 @@ export const company = {
   },
 };
 
+/** The company's own claim, published as "over 35 years of industry experience". */
+export const YEARS_OF_EXPERIENCE = 35;
+
 export const phoneHref = `tel:+1${company.phone.replace(/\D/g, '')}`;
 
 export const addressLine = `${company.address.street}, ${company.address.city}, ${company.address.state}\u00a0${company.address.zip}`;
