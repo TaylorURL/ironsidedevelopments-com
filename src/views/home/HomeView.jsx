@@ -6,7 +6,8 @@ import Photo from '../../components/photos/Photo';
 import WorkReel from '../../components/photos/WorkReel';
 import ReviewQuote from '../../components/reviews/ReviewQuote';
 import ServiceStage from '../../components/services/ServiceStage';
-import { company, phoneHref, standards } from '../../constants/companies/CompanyConstants';
+import SlabStory from '../../components/standards/SlabStory';
+import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
 import { homeProjects } from '../../constants/projects/ProjectConstants';
@@ -22,7 +23,6 @@ export const metadata = {
 
 const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
-const footing = homeProjects[2];
 const patio = homeProjects[3];
 
 function Asks({ className = '' }) {
@@ -36,21 +36,6 @@ function Asks({ className = '' }) {
         {company.phone}
       </a>
     </div>
-  );
-}
-
-function StandardPair({ pair }) {
-  return (
-    <dl className="flex flex-col justify-between gap-10">
-      {pair.map((standard) => (
-        <div key={standard.title}>
-          <dt className="font-display text-[2rem] font-semibold leading-[1.05] text-white lg:text-[2.25rem]">
-            {standard.title}
-          </dt>
-          <dd className="mt-3 text-lg leading-relaxed">{standard.body}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -116,21 +101,7 @@ export default function HomeView() {
         </div>
       </section>
 
-      <section className="on-dark bg-night-raised">
-        <div className="page py-20 lg:py-28">
-          <h2 className="h-section lg:text-center">On every job</h2>
-          <div className="mt-10 grid gap-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-[1fr_30rem_1fr] lg:gap-14">
-            <StandardPair pair={standards.slice(0, 2)} />
-            <Photo
-              name={footing.photo}
-              alt={footing.alt}
-              sizes="(min-width: 1024px) 480px, 100vw"
-              className="order-first aspect-square w-full md:row-span-2 md:aspect-auto md:h-full lg:order-none lg:row-span-1"
-            />
-            <StandardPair pair={standards.slice(2)} />
-          </div>
-        </div>
-      </section>
+      <SlabStory />
 
       <section className="on-dark">
         <div className="page py-20 lg:py-32">

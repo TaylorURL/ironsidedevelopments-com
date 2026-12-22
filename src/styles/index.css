@@ -396,3 +396,454 @@
     transform: scaleY(0);
   }
 }
+
+/* The slab story. The drawing is pinned while the steps scroll past it, and its layers land in turn.
+   Without scroll timelines, or with reduced motion, it stands finished beside the words. */
+.slab-story {
+  position: relative;
+  background: var(--night);
+  color: var(--night-body);
+  timeline-scope: --slab;
+}
+
+.slab-story :is(h2, h3) {
+  font-family: theme('fontFamily.display');
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.slab-heading {
+  padding: 4rem 1.25rem 1.25rem;
+  font-size: 3.5rem;
+  line-height: 0.95;
+}
+
+/* Opaque on phones, where the steps scroll away underneath it. */
+.slab-stage {
+  position: sticky;
+  z-index: 1;
+  top: var(--header-height);
+  height: 38svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(closest-side, #2c3d57, var(--night));
+}
+
+/* The floating layers fade out at the top edge instead of being cut by it. */
+.slab-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16%;
+  background: linear-gradient(var(--night), transparent);
+}
+
+.slab-drawing {
+  position: relative;
+  flex: none;
+  width: min(108vw, 52svh);
+  margin: 0.75rem 0 0 -1vw;
+  aspect-ratio: 1840 / 1380;
+}
+
+.slab-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slab-label {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 0;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.slab-label::after {
+  content: '';
+  flex: 1;
+  width: 2px;
+  margin-top: 0.25rem;
+  background: #ffffff;
+  /* Keeps the line visible where it crosses the pale finish. */
+  box-shadow: 0 0 0 1px rgb(12 18 27 / 0.4);
+}
+
+.slab-steps {
+  /* Room at the foot, so the last words clear the action rail while the drawing is still pinned. */
+  padding: 0 1.25rem calc(var(--rail-height) + 0.5rem);
+  view-timeline: --slab block;
+}
+
+.slab-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52svh;
+  padding-block: 1.5rem;
+}
+
+.slab-step h3 {
+  font-size: 2.25rem;
+  line-height: 0.98;
+}
+
+.slab-step p {
+  margin-top: 0.875rem;
+  max-width: 40ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.slab-proof {
+  margin-top: 1.25rem;
+  width: 100%;
+  aspect-ratio: 13 / 5;
+}
+
+.slab-proof[src*='crew-pour'] {
+  object-position: 50% 75%;
+}
+
+.slab-closing {
+  margin-top: 1.75rem;
+  border-top: 2px solid var(--brass);
+  padding-top: 1.5rem;
+}
+
+.slab-closing h3 {
+  font-size: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .slab-heading,
+  .slab-steps {
+    padding-inline: 2rem;
+  }
+
+  .slab-stage {
+    height: 46svh;
+    justify-content: center;
+  }
+
+  .slab-drawing {
+    width: min(100vw, 64svh);
+    margin-inline: 0;
+  }
+
+  .slab-step h3 {
+    font-size: 3rem;
+  }
+
+  .slab-closing h3 {
+    font-size: 2.25rem;
+  }
+
+  .slab-proof {
+    aspect-ratio: 3 / 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .slab-story {
+    --panel: max(38rem, calc(100svh - var(--header-height)));
+    display: grid;
+    grid-template: auto 1fr / clamp(20rem, 29vw, 26rem) 1fr;
+    padding-left: max(2rem, calc((100vw - 82rem) / 2 + 2rem));
+  }
+
+  .slab-heading {
+    padding: 5rem 0 0;
+    font-size: clamp(3.6rem, 5.4vw, 4.875rem);
+  }
+
+  .slab-stage {
+    grid-area: 1 / 2 / span 2;
+    justify-content: flex-start;
+    height: var(--panel);
+  }
+
+  .slab-drawing {
+    width: min(72vw, 122svh);
+    margin: 2.5rem 0 0;
+  }
+
+  .slab-label {
+    font-size: 1.0625rem;
+  }
+
+  .slab-steps {
+    padding-inline: 0;
+  }
+
+  .slab-step {
+    min-height: calc(var(--panel) * 0.8);
+  }
+
+  .slab-step h3 {
+    font-size: clamp(2.6rem, 3.9vw, 3.5rem);
+  }
+
+  .slab-step p {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+  }
+
+  .slab-proof {
+    margin-top: 2rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  .slab-closing {
+    margin-top: 2.5rem;
+  }
+}
+
+@supports (animation-timeline: --slab) and (timeline-scope: --slab) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slab-layer:not(.slab-ground),
+    .slab-label {
+      animation: linear both;
+      animation-timeline: --slab;
+      animation-range: entry 0% contain 100%;
+    }
+
+    .slab-layer:not(.slab-ground) {
+      will-change: transform;
+    }
+
+    .slab-layer.slab-forms {
+      animation-name: slab-forms;
+    }
+
+    .slab-layer.slab-steel {
+      animation-name: slab-steel;
+    }
+
+    .slab-layer.slab-mix {
+      animation-name: slab-mix;
+    }
+
+    .slab-layer.slab-finish {
+      animation-name: slab-finish;
+    }
+
+    .slab-layer.slab-level {
+      animation-name: slab-level;
+    }
+
+    .slab-layer.slab-forms-shadow {
+      animation-name: slab-forms-shadow;
+    }
+
+    .slab-layer.slab-steel-shadow {
+      animation-name: slab-steel-shadow;
+    }
+
+    .slab-label-forms {
+      animation-name: slab-forms-label;
+    }
+
+    .slab-label-steel {
+      animation-name: slab-steel-label;
+    }
+
+    .slab-label-mix {
+      animation-name: slab-mix-label;
+    }
+
+    .slab-label-finish {
+      animation-name: slab-finish-label;
+    }
+  }
+}
+
+@keyframes slab-forms {
+  0%,
+  12% {
+    transform: translateY(-20%);
+  }
+  24%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slab-steel {
+  0%,
+  12% {
+    transform: translateY(-42%);
+  }
+  24% {
+    transform: translateY(-22%);
+  }
+  38% {
+    transform: translateY(-22%);
+  }
+  49%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slab-mix {
+  0%,
+  12% {
+    transform: translateY(-69%);
+  }
+  24% {
+    transform: translateY(-49%);
+  }
+  38% {
+    transform: translateY(-49%);
+  }
+  49% {
+    transform: translateY(-27%);
+  }
+  57% {
+    transform: translateY(-27%);
+  }
+  66%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slab-finish {
+  0%,
+  12% {
+    transform: translateY(-84%);
+  }
+  24% {
+    transform: translateY(-64%);
+  }
+  38% {
+    transform: translateY(-64%);
+  }
+  49% {
+    transform: translateY(-42%);
+  }
+  57% {
+    transform: translateY(-42%);
+  }
+  66% {
+    transform: translateY(-15%);
+  }
+  68% {
+    transform: translateY(-15%);
+  }
+  75%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slab-level {
+  0%,
+  12% {
+    transform: translateY(-94%);
+  }
+  24% {
+    transform: translateY(-74%);
+  }
+  38% {
+    transform: translateY(-74%);
+  }
+  49% {
+    transform: translateY(-52%);
+  }
+  57% {
+    transform: translateY(-52%);
+  }
+  66% {
+    transform: translateY(-25%);
+  }
+  68% {
+    transform: translateY(-25%);
+  }
+  75% {
+    transform: translateY(-10%);
+  }
+  87% {
+    transform: translateY(-10%);
+  }
+  96%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes slab-forms-shadow {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  24%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-steel-shadow {
+  0%,
+  45% {
+    opacity: 0;
+  }
+  49%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-forms-label {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  51%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-steel-label {
+  0%,
+  65% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-mix-label {
+  0%,
+  75% {
+    opacity: 0;
+  }
+  78%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slab-finish-label {
+  0%,
+  76% {
+    opacity: 0;
+  }
+  79%,
+  100% {
+    opacity: 1;
+  }
+}
