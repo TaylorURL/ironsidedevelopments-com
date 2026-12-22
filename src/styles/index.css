@@ -521,8 +521,12 @@
   aspect-ratio: 13 / 5;
 }
 
-.slab-proof[src*='dusk-slab'] {
-  object-position: 50% 82%;
+.slab-proof[src*='slab-trowel'] {
+  object-position: 50% 92%;
+}
+
+.slab-caption {
+  margin-top: 0.625rem;
 }
 
 .slab-closing {
@@ -636,15 +640,15 @@
     }
 
     .slab-layer.slab-mix {
-      animation-name: slab-mix;
+      animation-name: slab-mix, slab-wait;
     }
 
     .slab-layer.slab-finish {
-      animation-name: slab-finish;
+      animation-name: slab-finish, slab-wait;
     }
 
     .slab-layer.slab-level {
-      animation-name: slab-level;
+      animation-name: slab-level, slab-wait;
     }
 
     .slab-layer.slab-forms-shadow {
@@ -689,9 +693,7 @@
   12% {
     transform: translateY(-42%);
   }
-  24% {
-    transform: translateY(-22%);
-  }
+  24%,
   38% {
     transform: translateY(-22%);
   }
@@ -706,15 +708,11 @@
   12% {
     transform: translateY(-69%);
   }
-  24% {
-    transform: translateY(-49%);
-  }
+  24%,
   38% {
     transform: translateY(-49%);
   }
-  49% {
-    transform: translateY(-27%);
-  }
+  49%,
   57% {
     transform: translateY(-27%);
   }
@@ -729,21 +727,15 @@
   12% {
     transform: translateY(-84%);
   }
-  24% {
-    transform: translateY(-64%);
-  }
+  24%,
   38% {
     transform: translateY(-64%);
   }
-  49% {
-    transform: translateY(-42%);
-  }
+  49%,
   57% {
     transform: translateY(-42%);
   }
-  66% {
-    transform: translateY(-15%);
-  }
+  66%,
   68% {
     transform: translateY(-15%);
   }
@@ -758,33 +750,37 @@
   12% {
     transform: translateY(-94%);
   }
-  24% {
-    transform: translateY(-74%);
-  }
+  24%,
   38% {
     transform: translateY(-74%);
   }
-  49% {
-    transform: translateY(-52%);
-  }
+  49%,
   57% {
     transform: translateY(-52%);
   }
-  66% {
-    transform: translateY(-25%);
-  }
+  66%,
   68% {
     transform: translateY(-25%);
   }
-  75% {
-    transform: translateY(-10%);
-  }
+  75%,
   87% {
     transform: translateY(-10%);
   }
   96%,
   100% {
     transform: none;
+  }
+}
+
+/* Wet concrete over bare ground would tell the end first. */
+@keyframes slab-wait {
+  0%,
+  24% {
+    opacity: 0;
+  }
+  30%,
+  100% {
+    opacity: 1;
   }
 }
 

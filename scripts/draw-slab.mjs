@@ -326,10 +326,6 @@ function ground(part) {
       '#a97b49'
     )}</g>`;
 
-  const roller = Array.from({ length: 9 }, (_, i) =>
-    line([top(x0, y0 + 0.6 + i * 1.02), top(x1, y0 + 0.6 + i * 1.02 + 0.06)])
-  ).join('');
-
   const tufts = batch();
   for (let i = 0; i < 230; i += 1) {
     const back = random() < 0.62;
@@ -392,7 +388,7 @@ function ground(part) {
 
   return svg(
     path(topFace, 'fill="url(#pad)"') +
-      `<g clip-path="url(#top)">${path(roller, 'fill="none" stroke="#8d6538" stroke-width="7" opacity=".16"')}${flecks(
+      `<g clip-path="url(#top)">${flecks(
         top,
         [x0, x1, y0, FRONT],
         1500,

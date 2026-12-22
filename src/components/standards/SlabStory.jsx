@@ -28,21 +28,24 @@ const labels = [
 const steps = [
   {
     title: 'Ground and forms',
-    body: 'Pads and site work come first, so the ground is ready before the forms go up. The wooden forms then set the outline of the slab.',
+    body: 'A slab starts with level ground. Wooden forms go up around the edge and hold the wet concrete to its shape.',
     photo: 'house-footing',
     alt: 'The outline of a house foundation in new concrete, seen from above',
+    caption: 'A house foundation, formed to the shape of the house.',
   },
   {
     title: steelStandard.title,
-    body: `Rebar is tied in a grid inside the forms. ${steelStandard.body}`,
+    body: `Rebar is tied in a grid inside the forms before the pour. ${steelStandard.body}`,
     photo: 'rebar-grid',
     alt: 'A wide rebar grid inside wooden forms on a cleared lot',
+    caption: 'Rebar tied and forms set across a full building pad.',
   },
   {
     title: mixStandard.title,
-    body: `${mixStandard.body} Once it is placed, the crew brings the fresh slab to a smooth finish.`,
-    photo: 'dusk-slab',
-    alt: "A pump truck's boom reaching over a wide wet slab at sunset",
+    body: `${mixStandard.body} It is poured over the steel, leveled off and worked smooth.`,
+    photo: 'slab-trowel',
+    alt: 'The spinning blades of a ride-on trowel on a fresh gray slab',
+    caption: 'A ride-on trowel bringing a fresh slab to a smooth finish.',
   },
   { title: oversight.title, body: oversight.body, closing: paperwork },
 ];
@@ -50,11 +53,11 @@ const steps = [
 // The word joiner keeps a hyphenated word on one line.
 const joined = (text) => text.replaceAll('-', '-\u2060');
 
-/** The standards told as one slab: its layers land one by one as the words beside it scroll. */
+/** How a slab is built, with the company's standards where they apply. Its layers land as the words scroll. */
 export default function SlabStory() {
   return (
     <section className="slab-story on-dark">
-      <h2 className="slab-heading">On every job</h2>
+      <h2 className="slab-heading">How a slab goes together</h2>
       <div className="slab-stage">
         <div className="slab-drawing">
           {parts.map((part, index) => (
@@ -95,12 +98,15 @@ export default function SlabStory() {
             <h3>{joined(step.title)}</h3>
             <p>{step.body}</p>
             {step.photo && (
-              <Photo
-                name={step.photo}
-                alt={step.alt}
-                sizes="(min-width: 1024px) 448px, 100vw"
-                className="slab-proof"
-              />
+              <figure>
+                <Photo
+                  name={step.photo}
+                  alt={step.alt}
+                  sizes="(min-width: 1024px) 448px, 100vw"
+                  className="slab-proof"
+                />
+                <figcaption className="slab-caption">{step.caption}</figcaption>
+              </figure>
             )}
             {step.closing && (
               <div className="slab-closing">
