@@ -1,15 +1,14 @@
-import { Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import FAQList from '../../components/faqs/FAQList';
 import OpenBox from '../../components/layout/OpenBox';
+import EstimateAsks from '../../components/page-bands/EstimateAsks';
+import EstimateBand from '../../components/page-bands/EstimateBand';
 import Photo from '../../components/photos/Photo';
 import WorkReel from '../../components/photos/WorkReel';
 import ReviewQuote from '../../components/reviews/ReviewQuote';
 import ServiceStage from '../../components/services/ServiceStage';
 import { company, phoneHref, standards } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { homeProjects } from '../../constants/projects/ProjectConstants';
+import { homeProjects, siteProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
 
@@ -23,21 +22,7 @@ export const metadata = {
 const jsonLd = [businessSchema, faqSchema(homeFAQs)];
 
 const footing = homeProjects[2];
-const patio = homeProjects[3];
-
-function Asks({ className = '' }) {
-  return (
-    <div className={`gap-3 ${className}`}>
-      <Link to="/contact#estimate" className="btn btn-vis">
-        Get a Free Estimate
-      </Link>
-      <a href={phoneHref} className="btn btn-line-light tabular-nums">
-        <Phone size={iconSize.text} aria-hidden="true" />
-        {company.phone}
-      </a>
-    </div>
-  );
-}
+const pad = siteProjects[5];
 
 function StandardPair({ pair }) {
   return (
@@ -60,10 +45,11 @@ export default function HomeView() {
   return (
     <div className="bg-night text-night-body">
       <section className="hero on-dark">
+        {/* Phones ask for a smaller cut than they draw: the night photo hides it and it paints sooner. */}
         <Photo
           name="dusk-pour"
           alt="Two concrete pump trucks reaching over a wide wet slab at sunset"
-          sizes="(min-width: 1024px) 100vw, 125vw"
+          sizes="(min-width: 640px) 100vw, 82vw"
           priority
           className="hero-photo"
         />
@@ -84,7 +70,7 @@ export default function HomeView() {
             Driveways, patios and foundations for homeowners. Slabs, piers and site work for
             builders, businesses and industrial plants.
           </p>
-          <Asks className="mt-[1.6vw] hidden justify-center lg:flex" />
+          <EstimateAsks className="mt-[1.6vw] hidden justify-center lg:flex" />
         </div>
       </section>
 
@@ -133,77 +119,36 @@ export default function HomeView() {
       </section>
 
       <section className="on-dark">
-        <div className="page py-20 lg:py-32">
-          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1fr_30rem] lg:gap-20">
-            <div>
-              <h2 className="font-sans text-xl font-semibold">
-                Our office is near Clear Lake, and we work in these counties
-              </h2>
-              <p className="mt-6 font-display text-[2.75rem] font-semibold leading-[1.02] text-white lg:text-[4.75rem]">
-                {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
-              </p>
-            </div>
-            <figure className="md:self-end">
-              <Photo
-                name={patio.photo}
-                alt={patio.alt}
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="aspect-[4/3] w-full"
-              />
-              <figcaption className="mt-4">
-                <span className="font-semibold text-white">{patio.title}.</span> {patio.body}
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section className="on-dark">
-        <div className="page grid gap-8 pb-20 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:pb-32">
+        <h2 className="page pt-20 text-center font-sans text-xl font-semibold lg:pt-28">
+          Our office is near Clear Lake, and we work in these counties
+        </h2>
+        <p className="county-roll">
+          {company.counties.slice(0, -1).join(', ')} and {company.counties.at(-1)}
+        </p>
+        <Photo
+          name={pad.photo}
+          alt={pad.alt}
+          sizes="(min-width: 640px) 100vw, 170vw"
+          className="pad-photo"
+        />
+        <div className="page grid gap-10 pb-20 pt-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20 lg:pb-28 lg:pt-10">
           <div className="flex flex-col justify-between gap-6">
             <h2 className="h-section">Before you call</h2>
-            <p className="max-w-[30ch] text-lg leading-relaxed">
-              For anything else about your job, ask us at{' '}
+            <p className="text-lg leading-relaxed">
+              Ask us anything about your job
               <a
                 href={phoneHref}
-                className="font-semibold tabular-nums text-white underline underline-offset-4"
+                className="mt-1 block w-fit font-display text-[2.75rem] font-semibold leading-tight text-white underline decoration-brass decoration-2 underline-offset-8 transition-colors duration-150 hover:decoration-current lg:text-[3.25rem]"
               >
                 {company.phone}
               </a>
-              .
             </p>
           </div>
           <FAQList faqs={homeFAQs} />
         </div>
       </section>
 
-      <section className="on-dark relative overflow-hidden lg:flex lg:min-h-[52rem] lg:items-center">
-        <Photo
-          name="crew-shirt"
-          alt="The back of a crew member's yellow shirt, printed with the Ironside logo and 713-701-9015"
-          sizes="(min-width: 1024px) 52vw, 100vw"
-          className="close-photo"
-        />
-        <div className="page relative py-14 lg:py-24">
-          <div className="lg:w-[46%]">
-            <h2>
-              <OpenBox
-                as="span"
-                label="Tell us"
-                labelClass="block text-[5rem] leading-[0.95] lg:text-[8rem]"
-                bodyClass="px-3 pb-6 text-[2.9rem] leading-[0.95] lg:pb-9 lg:text-[5.5rem]"
-              >
-                what you want poured
-              </OpenBox>
-            </h2>
-            <p className="mt-7 text-center text-lg leading-relaxed">
-              Estimates are free. Call, or send the address and a few details and we will get back
-              to you.
-            </p>
-            <Asks className="mt-7 flex flex-col justify-center sm:flex-row" />
-          </div>
-        </div>
-      </section>
+      <EstimateBand />
     </div>
   );
 }

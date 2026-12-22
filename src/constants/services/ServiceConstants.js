@@ -1,10 +1,11 @@
-/** The company's six published lines of work. */
+/** The company's six published lines of work. `crop` is the part of the photo a phone shows. */
 export const services = [
   {
     slug: 'residential',
     name: 'Residential Concrete',
     summary: 'Driveways, patios, sidewalks, foundations, garage slabs and repairs.',
     photo: 'crew-forms',
+    crop: '50% 5%',
     to: '/residential',
   },
   {
@@ -32,7 +33,7 @@ export const services = [
     slug: 'civil',
     name: 'Dirt Work and Civil Construction',
     summary: 'Pads and site work, so the ground is ready before the forms go up.',
-    photo: 'rebar-grid',
+    photo: 'form-edge',
     to: '/commercial#civil',
   },
   {
@@ -40,6 +41,7 @@ export const services = [
     name: 'Municipal and Utility',
     summary: 'Concrete for cities, districts and utilities.',
     photo: 'drilled-piers',
+    crop: '50% 38%',
     to: '/commercial#municipal',
   },
 ];

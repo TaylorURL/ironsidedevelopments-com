@@ -250,6 +250,17 @@
     @apply inset-x-0 bottom-0 h-[3px];
   }
 
+  /* Shades whatever photo lies under the clear header, so its links read on a bright one too. */
+  .site-header::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-[130%] opacity-0 transition-opacity duration-300;
+    background: linear-gradient(var(--night) 40%, transparent);
+  }
+
+  .site-header.is-clear::before {
+    opacity: 0.72;
+  }
+
   .hero {
     @apply relative isolate -mt-header overflow-hidden pb-[111vw] pt-header sm:pb-[88vw] lg:pb-0;
     background: linear-gradient(var(--night-sky) 40%, var(--night));
@@ -273,11 +284,23 @@
       mask-image: linear-gradient(#000 74%, transparent 99%);
     }
 
+    .hero::before,
     .hero::after {
       content: '';
-      @apply absolute inset-0 -z-10;
+      @apply absolute inset-0;
+    }
+
+    .hero::before {
+      z-index: -5;
       background: linear-gradient(200deg, var(--night-sky) 32%, transparent 62%);
       opacity: 0.74;
+    }
+
+    /* Film grain at the screen's own resolution, over a photo that is enlarged on wide screens. */
+    .hero::after {
+      z-index: -4;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.4 -1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+      opacity: 0.12;
     }
 
     .hero-words {
@@ -314,6 +337,18 @@
     }
   }
 
+  .county-roll {
+    @apply mt-6 px-5 text-center font-display text-[12.4vw] font-semibold leading-none text-white sm:text-[9vw] lg:mt-8 lg:text-[6.1vw];
+    text-wrap: balance;
+  }
+
+  /* The pad comes up out of the ground under the names and goes back into it. */
+  .pad-photo {
+    @apply mt-2 aspect-[4/3] w-full bg-transparent sm:aspect-[2/1] lg:aspect-[5/2];
+    object-position: 50% 60%;
+    mask-image: linear-gradient(transparent, #000 34%, #000 72%, transparent);
+  }
+
   .close-photo {
     @apply aspect-[4/5] w-full bg-transparent;
     mask-image: linear-gradient(#000 78%, transparent);
@@ -328,8 +363,12 @@
 
   /* On a wide screen every service's photo fills the same frame and the chosen one shows. */
   .stage-photo {
-    @apply block aspect-[2/1] w-full overflow-hidden;
-    mask-image: linear-gradient(#000 55%, transparent);
+    @apply block aspect-[3/2] w-full overflow-hidden;
+    mask-image: linear-gradient(#000 62%, transparent 98%);
+  }
+
+  .stage-photo img {
+    object-position: var(--crop, 50% 24%);
   }
 
   @media (min-width: 1024px) {
@@ -342,6 +381,7 @@
     }
 
     .stage-photo img {
+      object-position: 50% 24%;
       transform: scale(1.06);
     }
 
