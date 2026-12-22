@@ -162,7 +162,7 @@
   /* Without scripts a waiting button never wakes, so it must not look ready. */
   @media (scripting: none) {
     .btn:disabled {
-      @apply cursor-not-allowed border-night-line bg-transparent text-night-body;
+      @apply pointer-events-none cursor-not-allowed border-night-line bg-transparent text-night-body;
     }
   }
 
