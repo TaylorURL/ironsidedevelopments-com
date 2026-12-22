@@ -3,7 +3,7 @@ import { Menu, Phone, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { navLinks } from '../../constants/routes/RouteConstants';
+import { navLinks, photoTopPaths } from '../../constants/routes/RouteConstants';
 import { useScrolled } from '../../hooks/layout/useScrolled';
 import Logo from './Logo';
 
@@ -23,8 +23,9 @@ export default function Header() {
   const { pathname } = useLocation();
   const scrolled = useScrolled(60);
   const close = () => setOpen(false);
-  // The home page opens on a photo of the sky, and the header sits in it until the page moves.
-  const clear = pathname === '/' && !scrolled && !open;
+  // A trailing slash reaches the same page, so it must reach the same header.
+  const overPhoto = photoTopPaths.includes(pathname.replace(/(.)\/$/, '$1'));
+  const clear = overPhoto && !scrolled && !open;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -39,8 +40,8 @@ export default function Header() {
 
   return (
     <header
-      className={`on-dark sticky top-0 z-40 h-header transition-colors duration-300 ${
-        clear ? 'bg-transparent' : 'bg-night'
+      className={`site-header on-dark sticky top-0 z-40 h-header transition-colors duration-300 ${
+        clear ? 'is-clear bg-transparent' : 'bg-night'
       }`}
     >
       <div className="page flex h-full items-center justify-between gap-6 lg:max-w-none lg:px-[4vw]">
