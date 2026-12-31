@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { services } from '../../constants/services/ServiceConstants';
-import Photo from '../photos/Photo';
+import Photo from '../../../components/photos/Photo';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
+import { services } from '../../../constants/services/ServiceConstants';
 
 /** The six lines of work. On a wide screen, pointing at one brings its photo up beside the list. */
 export default function ServiceStage() {

@@ -1,4 +1,4 @@
-import EstimateAsks from '../../../components/page-bands/EstimateAsks';
+import EstimateAsks from '../../../components/estimates/EstimateAsks';
 import Photo from '../../../components/photos/Photo';
 
 /** The River Oaks driveway edge to edge, with the title over the shaded house beside it. */

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import OpenBox from '../../components/layout/OpenBox';
-import EstimateBand from '../../components/page-bands/EstimateBand';
+import EstimateBand from '../../components/estimates/EstimateBand';
 import { company } from '../../constants/companies/CompanyConstants';
 import { exhibition, homeProjects } from '../../constants/projects/ProjectConstants';
 import { useGrowIn } from '../../hooks/projects/useGrowIn';

@@ -1,8 +1,8 @@
-import EstimateForm from '../../components/forms/EstimateForm';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import ContactCall from './parts/ContactCall';
 import ContactOffice from './parts/ContactOffice';
+import EstimateForm from './parts/EstimateForm';
 
 export const metadata = {
   title: 'Get a Free Concrete Estimate | Ironside Developments',

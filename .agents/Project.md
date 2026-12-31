@@ -32,7 +32,7 @@
 ## Estimate requests
 
 - There is no backend. The form writes an email to info@ironsidedevelopments.com and opens the visitor's mail app, then shows the text for anyone whose mail app did not open.
-- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The photo viewer builds the same link from `job` in `ProjectConstants.js`. The option must match `jobTypes` in `src/services/requests/RequestEmailService.js` word for word.
+- `/contact?job=<option>#estimate` opens the form with that job picked. No job is picked without it. The photo viewer builds the same link from `job` in `ProjectConstants.js`. The option must match `jobTypes` in `src/constants/requests/RequestConstants.js` word for word.
 - The fields keep their own values (`useEstimateForm` reads them from the form), so what is typed before the script loads survives. The button stays disabled until then.
 - To try the form, block `mailto:` and `window.open` in the page first. It writes to a real business.
 
@@ -46,12 +46,12 @@
 
 ## Slab drawing
 
-- `scripts/draw-slab.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand. Then run `scripts/flatten-slab.mjs`, which makes the WebP copies phones load.
+- `scripts/SlabDrawingService.mjs` draws the cutaway in the home page's "How a slab goes together". Change it there, run it, and commit the files it writes to `public/slab/`; never edit those by hand. Then run `scripts/SlabPictureService.mjs`, which makes the WebP copies phones load.
 - Every layer shares one canvas, so they line up when stacked. The motion is at the end of `src/styles/index.css`. With a mouse on a wide screen the scroll drives it; on touch `useStepsReached` marks the layers still waiting and each drops when its step comes up. Without either, the slab stands finished.
 
 ## Concrete
 
-- `scripts/draw-concrete.py` draws the repeating grain in `public/concrete/`. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the file by hand.
+- `scripts/ConcreteDrawingService.py` draws the repeating grain in `public/concrete/`. Change it there and run it from the repo root (numpy, scipy and pillow); never edit the file by hand.
 
 ## Indexing and the preview note
 

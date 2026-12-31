@@ -1,0 +1,24 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 90,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "middleware.js": "Vercel looks this name up at the repo top",
+    "api": "Vercel serves a function at the address its path spells, and api/version.js is the live address /api/version, so it stays pinned",
+    "src/constants/companies/CompanyConstants.js": "the date in the rating's comment stays, since it says how old a fact that changes is",
+    "src/utils/photos/PhotoUtility.js": "photo() computes an image's attributes, so it left the constants file",
+    "src/utils/requests/RequestEmailUtility.js": "it takes values and returns text and talks to nothing, so it is a helper and not a service",
+    "src/views/companies/parts": "the estimate form and the county map are each used by one view alone",
+    "src/views/home/parts": "FAQList, WorkReel, ServiceStage and SlabStory are used by the home page alone",
+    "src/components/estimates": "named for the thing its two pieces ask for, in place of page-bands, which said where they sit",
+    "src/components/layout": "one word for the frame of every page, used by all of them, so it stays",
+    "scripts/utils and scripts/constants": "the slab drawing's parts already sit in layer and domain folders with the right suffixes, so they stay; only the four start scripts were renamed in place"
+  },
+  "misses": []
+}

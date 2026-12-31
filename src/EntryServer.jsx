@@ -1,4 +1,4 @@
-// Renders one route to HTML for scripts/build-pages.mjs, along with the head tags the route asked for.
+// Renders one route to HTML for scripts/PageBuildService.mjs, along with the head tags the route asked for.
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';

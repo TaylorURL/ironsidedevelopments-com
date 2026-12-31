@@ -3,7 +3,7 @@ import {
   countyMapSize,
   countyShapes,
   officePoint,
-} from '../../constants/maps/CountyMapConstants';
+} from '../../../constants/maps/CountyMapConstants';
 
 const [officeX, officeY] = officePoint;
 // Galveston's name lies over the water, and Waller is too narrow for a full-size one on a phone.

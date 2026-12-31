@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
 
 /** Native disclosure rows for a light ground, so answers open before the script runs. The first starts open. */
 export default function FAQList({ faqs }) {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { buildEstimateRequest, jobTypes } from '../../services/requests/RequestEmailService';
+import { jobTypes } from '../../constants/requests/RequestConstants';
+import { buildEstimateRequest } from '../../utils/requests/RequestEmailUtility';
 
 // In the order the form shows them, so the first mistake is the first one down the page.
 const empty = { job: '', name: '', phone: '', email: '', address: '', details: '' };

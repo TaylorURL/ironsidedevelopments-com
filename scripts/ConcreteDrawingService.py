@@ -1,6 +1,6 @@
 """Draws the concrete grain of the light sections.
 
-Run from the repo root with numpy, scipy and pillow installed: python3 scripts/draw-concrete.py
+Run from the repo root with numpy, scipy and pillow installed: python3 scripts/ConcreteDrawingService.py
 Writes public/concrete/tile.webp, which repeats.
 """
 

@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
+import { jobTypes } from '../../../constants/requests/RequestConstants';
 import FieldError from './FieldError';
-import { jobTypes } from '../../services/requests/RequestEmailService';
 
 /** Every kind of job as one slab of panels, two across; the picked panel turns white. */
 export default function JobChoices({ error }) {
