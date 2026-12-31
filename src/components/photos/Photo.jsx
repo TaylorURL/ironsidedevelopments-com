@@ -1,8 +1,7 @@
-import { photo } from '../../constants/photos/PhotoConstants';
+import { photo } from '../../utils/photos/PhotoUtility';
 
 /** `sizes` is the drawn width at each breakpoint; `priority` is for the one photo at the top of a page.
- * `phone` names a tighter cut for small screens, so they never download what they crop away.
- * A browser that cannot read the cut's file type falls back to the photo named in `name`. */
+ * `phone` names a tighter cut for small screens; a browser that cannot read its file type gets `name`. */
 export default function Photo({
   name,
   alt,

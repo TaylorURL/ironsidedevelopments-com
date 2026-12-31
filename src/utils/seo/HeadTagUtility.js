@@ -1,11 +1,7 @@
 import { company, indexable } from '../../constants/companies/CompanyConstants.js';
 
-/**
- * The head of one page as data, so the build and the browser write the same tags.
- *
- * @param {{ title: string, description: string, path?: string, robots?: string }} metadata
- * @param {object[]} [jsonLd] Structured data blocks for the page.
- */
+/** The head of one page as data, so the build and the browser write the same tags.
+ * Without a `path` in `metadata` the page gets no canonical; `jsonLd` holds its structured data blocks. */
 export function headTags(metadata, jsonLd = []) {
   const { title, description, path, robots } = metadata;
   const canonical = path ? `${company.url}${path}` : null;

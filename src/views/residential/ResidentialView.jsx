@@ -1,4 +1,4 @@
-import EstimateBand from '../../components/page-bands/EstimateBand';
+import EstimateBand from '../../components/estimates/EstimateBand';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import HomeownerReviews from './parts/HomeownerReviews';

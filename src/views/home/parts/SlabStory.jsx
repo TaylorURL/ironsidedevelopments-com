@@ -1,6 +1,6 @@
-import { standards } from '../../constants/companies/CompanyConstants';
-import { useStepsReached } from '../../hooks/standards/useStepsReached';
-import Photo from '../photos/Photo';
+import Photo from '../../../components/photos/Photo';
+import { standards } from '../../../constants/companies/CompanyConstants';
+import { useStepsReached } from '../../../hooks/standards/useStepsReached';
 
 const [oversight, steelStandard, mixStandard, paperwork] = standards;
 

@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { iconSize } from '../../constants/icons/IconSizeConstants';
-import { homeProjects, siteProjects } from '../../constants/projects/ProjectConstants';
-import Photo from './Photo';
+import Photo from '../../../components/photos/Photo';
+import { iconSize } from '../../../constants/icons/IconSizeConstants';
+import { homeProjects, siteProjects } from '../../../constants/projects/ProjectConstants';
 
 const frames = [
   { ...homeProjects[0], corner: 'lg:right-0', crop: 'object-[45%_50%]' },

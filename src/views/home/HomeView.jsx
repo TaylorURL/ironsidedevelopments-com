@@ -1,17 +1,17 @@
-import FAQList from '../../components/faqs/FAQList';
+import EstimateAsks from '../../components/estimates/EstimateAsks';
+import EstimateBand from '../../components/estimates/EstimateBand';
 import OpenBox from '../../components/layout/OpenBox';
-import EstimateAsks from '../../components/page-bands/EstimateAsks';
-import EstimateBand from '../../components/page-bands/EstimateBand';
 import Photo from '../../components/photos/Photo';
-import WorkReel from '../../components/photos/WorkReel';
 import ReviewQuote from '../../components/reviews/ReviewQuote';
-import ServiceStage from '../../components/services/ServiceStage';
-import SlabStory from '../../components/standards/SlabStory';
 import { company, phoneHref } from '../../constants/companies/CompanyConstants';
 import { homeFAQs } from '../../constants/faqs/FAQConstants';
 import { siteProjects } from '../../constants/projects/ProjectConstants';
 import { useSEO } from '../../hooks/seo/useSEO';
 import { businessSchema, faqSchema } from '../../utils/seo/StructuredDataUtility';
+import FAQList from './parts/FAQList';
+import ServiceStage from './parts/ServiceStage';
+import SlabStory from './parts/SlabStory';
+import WorkReel from './parts/WorkReel';
 
 export const metadata = {
   title: 'Concrete Contractor in Houston, TX | Ironside Developments',

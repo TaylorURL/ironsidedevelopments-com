@@ -1,5 +1,5 @@
 // Draws the slab cutaway on the home page, one SVG per layer, all on the same canvas so they stack.
-// Run `node scripts/draw-slab.mjs` after a change; it writes public/slab/.
+// Run `node scripts/SlabDrawingService.mjs` after a change; it writes public/slab/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

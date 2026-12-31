@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { iconSize } from '../../../constants/icons/IconSizeConstants';
-import { photo } from '../../../constants/photos/PhotoConstants';
+import { photo } from '../../../utils/photos/PhotoUtility';
 
 const control =
   'inline-flex h-12 w-12 items-center justify-center rounded-sm border-2 border-white/60 text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink active:scale-[0.98]';

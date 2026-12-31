@@ -1,5 +1,5 @@
 // Turns the slab drawing's layers into WebP pictures for phones, which move them more smoothly than SVG.
-// Run `node scripts/flatten-slab.mjs` after draw-slab.mjs. It needs Google Chrome; CHROME names another copy.
+// Run `node scripts/SlabPictureService.mjs` after SlabDrawingService.mjs. It needs Google Chrome; CHROME names another copy.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

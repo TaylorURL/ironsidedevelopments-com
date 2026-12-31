@@ -1,4 +1,4 @@
-import EstimateAsks from '../../../components/page-bands/EstimateAsks';
+import EstimateAsks from '../../../components/estimates/EstimateAsks';
 import Photo from '../../../components/photos/Photo';
 
 /** The title runs the width of the page, and the site opens up below it from the air. */

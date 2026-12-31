@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { company, phoneHref } from '../../constants/companies/CompanyConstants';
+import { company, phoneHref } from '../../../constants/companies/CompanyConstants';
 
 /** The written request, for a visitor whose mail app did not open. */
 export default function SentRequest({ text }) {

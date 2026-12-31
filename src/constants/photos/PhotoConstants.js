@@ -1,6 +1,6 @@
 // Width and height are the original's, so an img reserves the right box whatever cut loads.
 // A new photo needs cutting to webp at these widths plus a line here. `type` marks one cut to avif.
-const photos = {
+export const photos = {
   'crew-forms': { widths: [480, 800, 1175], width: 1175, height: 1490 },
   'crew-shirt': { widths: [480, 800, 1200], width: 1410, height: 1760 },
   'crew-pour': { widths: [480, 800, 1200, 1600], width: 2560, height: 2560 },
@@ -27,16 +27,3 @@ const photos = {
   'crew-backs-phone': { widths: [600, 900], width: 1094, height: 1562 },
   'dusk-slab-phone': { widths: [600, 900], width: 940, height: 680 },
 };
-
-/** The attributes an `img` needs for a named photo. */
-export function photo(name) {
-  const entry = photos[name];
-  if (!entry) throw new Error(`No photo named ${name}`);
-  const { widths, width, height, type = 'webp' } = entry;
-  return {
-    src: `/photos/${name}-${widths[1]}.${type}`,
-    srcSet: widths.map((w) => `/photos/${name}-${w}.${type} ${w}w`).join(', '),
-    width,
-    height,
-  };
-}

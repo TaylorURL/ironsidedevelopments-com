@@ -1,5 +1,4 @@
-import CountyMap from '../../components/maps/CountyMap';
-import EstimateBand from '../../components/page-bands/EstimateBand';
+import EstimateBand from '../../components/estimates/EstimateBand';
 import Photo from '../../components/photos/Photo';
 import {
   addressLine,
@@ -11,6 +10,7 @@ import {
 import { useSEO } from '../../hooks/seo/useSEO';
 import { breadcrumbSchema } from '../../utils/seo/StructuredDataUtility';
 import AboutVoice from './parts/AboutVoice';
+import CountyMap from './parts/CountyMap';
 
 export const metadata = {
   title: 'About Ironside Developments, Houston Concrete Contractor',
